@@ -3,225 +3,770 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بيانات الجهاز | ETQAN + ROSA</title>
+<title>بطاقة بيانات الجهاز | ETQAN + ROSA</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #0b3d91;
+  --primary-light: #1e56b8;
   --secondary: #c2185b;
-  --bg-dark: #0f172a;
+  --secondary-light: #e91e63;
+  --bg-dark: #090d16;
   --card-bg: #ffffff;
-  --text-main: #2c3e50;
-  --text-muted: #6c7a89;
-  --border-color: #e1e8ed;
-  --success: #2e7d32;
-  --danger: #d32f2f;
+  --surface: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
 }
 
-* { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
-body { 
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
   background-color: var(--bg-dark);
-  background-image: radial-gradient(circle at 15% 50%, rgba(11, 61, 145, 0.2), transparent 30%),
-                    radial-gradient(circle at 85% 30%, rgba(194, 24, 91, 0.2), transparent 30%);
-  color: var(--text-main); 
-  padding: 20px; 
-  min-height: 100vh; 
-  display: flex; flex-direction: column; justify-content: center; align-items: center; 
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(11, 61, 145, 0.32), transparent 38%),
+    radial-gradient(circle at 85% 80%, rgba(194, 24, 91, 0.28), transparent 38%),
+    linear-gradient(180deg, #090d16 0%, #111827 100%);
+  color: var(--text-main);
+  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-/* الكارت */
+/* البطاقة الرئيسية */
 .device-card {
-  background: var(--card-bg); border-radius: 30px; 
-  width: 100%; max-width: 450px; overflow: hidden;
-  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: var(--card-bg);
+  border-radius: 28px;
+  width: 100%;
+  max-width: 470px;
+  overflow: visible;
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: cardReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
-  display: none; 
+  display: none;
 }
 
-@keyframes popIn { from { transform: scale(0.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+.device-card.protected {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 
-/* رأس الكارنيه */
+.device-card.unlocked {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+@keyframes cardReveal {
+  from { transform: translateY(24px) scale(0.96); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* الهيدر */
 .card-header {
-  background: linear-gradient(135deg, var(--primary), #1a237e);
-  padding: 25px 20px 60px; text-align: center; position: relative;
-  display: flex; flex-direction: column; align-items: center;
+  background: linear-gradient(135deg, #071e4a 0%, var(--primary) 55%, #1d4ed8 100%);
+  padding: 24px 22px 62px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 28px 28px 0 0;
 }
 
-/* تصميم صورة الجهاز */
+.card-header::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(194, 24, 91, 0.35), transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  z-index: 2;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.status-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.status-pill.paused .dot {
+  background: #f87171;
+  box-shadow: 0 0 8px #f87171;
+}
+
+.brand-wrap {
+  text-align: left;
+  direction: ltr;
+}
+
+.header-logo {
+  font-size: 17px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+}
+
+.header-logo span {
+  color: #ff4081;
+}
+
+.logo-sub {
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+/* صورة الجهاز */
 .device-image-container {
-  width: 120px; height: 120px; border-radius: 50%; background: #fff;
-  display: flex; justify-content: center; align-items: center;
-  border: 4px solid var(--secondary); box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-  margin-bottom: 15px; overflow: hidden; z-index: 3;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 4px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(194, 24, 91, 0.65);
+  overflow: hidden;
+  z-index: 3;
 }
+
 .device-image-container img {
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+
 .device-image-placeholder {
-  font-size: 40px; color: var(--primary); font-weight: 900;
+  font-size: 42px;
+  color: var(--primary);
+  font-weight: 900;
 }
 
-/* شارة الرقم */
+/* شارة الـ ID */
 .id-badge {
-  background: var(--secondary); color: #fff;
-  width: 60px; height: 60px; border-radius: 50%;
-  display: flex; justify-content: center; align-items: center;
-  font-size: 20px; font-weight: 900; position: absolute;
-  bottom: -30px; left: 50%; transform: translateX(-50%);
-  box-shadow: 0 10px 20px rgba(194, 24, 91, 0.4); z-index: 2;
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+  color: #ffffff;
+  min-width: 74px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 900;
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 10px 22px rgba(194, 24, 91, 0.45);
+  z-index: 20;
   border: 4px solid var(--card-bg);
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  line-height: 1;
 }
 
-.header-logo { font-size: 24px; font-weight: 900; color: #fff; letter-spacing: 2px; margin-bottom: 4px; display: flex; justify-content: center; align-items: center; gap: 5px; }
-.header-logo span { color: var(--secondary); }
-.logo-sub { font-size: 10px; color: rgba(255,255,255,0.7); letter-spacing: 1px; font-weight: 700; text-transform: uppercase;}
-
-.card-body { padding: 50px 30px 30px; text-align: center; }
-.device-name { font-size: 26px; font-weight: 900; color: var(--text-main); margin-bottom: 25px; }
-
-.data-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-.data-row { 
-  display: flex; justify-content: space-between; align-items: center; 
-  background: #f8f9fa; padding: 12px 18px; border-radius: 14px; 
-  border: 1px solid var(--border-color); transition: .3s;
+/* جسم البطاقة */
+.card-body {
+  padding: 38px 24px 26px;
+  text-align: center;
+  border-radius: 0 0 28px 28px;
 }
-.data-row:hover { background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-color: var(--primary); }
-.data-label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-weight: 700; font-size: 14px; }
-.data-label i { font-style: normal; font-size: 16px; }
-.data-value { color: var(--primary); font-weight: 900; font-size: 15px; background: #e8f0fe; padding: 4px 12px; border-radius: 10px; }
 
+.device-name {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.device-subtitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* شريط الموقع السريع (الفرع + البرتشن) */
+.location-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: linear-gradient(135deg, #f1f5f9, #e8f0fe);
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+.loc-item {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.loc-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.loc-val {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* شبكة المواصفات الفنية */
+.specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.spec-box {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: right;
+  transition: all 0.25s ease;
+}
+
+.spec-box:hover {
+  background: #ffffff;
+  border-color: var(--primary-light);
+  box-shadow: 0 6px 16px rgba(11, 61, 145, 0.08);
+  transform: translateY(-2px);
+}
+
+.spec-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.spec-val {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  word-break: break-word;
+}
+
+/* دائرة معاينة اللون */
+.color-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(15, 23, 42, 0.22);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+/* عنوان القسم */
 .section-title {
-  font-size: 16px; font-weight: 900; color: var(--text-main); text-align: right;
-  margin: 25px 0 15px; padding-bottom: 8px; border-bottom: 2px dashed var(--border-color);
-  display: flex; align-items: center; gap: 8px;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text-main);
+  text-align: right;
+  margin: 20px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* فريق العمل */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.team-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: right;
+}
+
+.team-shift {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.team-names {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.45;
+}
+
+.team-names.paused-flag {
+  color: var(--danger);
 }
 
 /* قسم الضمان */
 .warranty-section {
-  margin-top: 10px; border: 2px dashed #cfd8dc; border-radius: 16px; padding: 20px; background: #fafafa; transition: .3s;
+  margin-top: 8px;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--surface);
+  transition: all 0.3s ease;
 }
-.warranty-section.unlocked { border-color: var(--success); background: #f1f8e9; }
-.pin-input-group { display: flex; gap: 10px; margin-top: 10px;}
+
+.warranty-section.unlocked {
+  border-style: solid;
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.pin-input-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
 .pin-input-group input {
-  flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color);
-  font-family: 'Cairo'; font-size: 16px; text-align: center; font-weight: bold; letter-spacing: 5px;
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-color);
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 5px;
+  outline: none;
+  transition: 0.2s;
+  user-select: text;
 }
+
+.pin-input-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.12);
+}
+
 .pin-input-group button {
-  padding: 12px 20px; border: none; border-radius: 10px; background: var(--primary); color: #fff;
-  font-family: 'Cairo'; font-weight: bold; cursor: pointer; transition: .3s;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s;
 }
-.pin-input-group button:hover { background: #082c6b; }
-.warranty-box { display: none; flex-direction: column; gap: 10px; margin-top: 15px; }
-.warranty-box.show { display: flex; }
-.warranty-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700;}
-.warranty-row span:first-child { color: #b28900; }
-.warranty-row span:last-child { color: var(--text-main); }
-.status-badge { padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; color: #fff;}
-.status-active { background: var(--success); }
-.status-expired { background: var(--danger); }
-.error-text { color: var(--danger); font-size: 14px; font-weight: 700; margin-top: 10px; display: none; }
+
+.pin-input-group button:hover {
+  background: #082c6b;
+}
+
+.warranty-box {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.warranty-box.show {
+  display: flex;
+}
+
+.warranty-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+}
+
+.warranty-row span:first-child {
+  color: var(--text-muted);
+}
+
+.warranty-row span:last-child {
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.status-active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-expired {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-unknown {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 8px;
+  display: none;
+}
+
+/* أزرار التحكم السفلية */
+.actions-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
 
 .btn-back {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; padding: 16px; border-radius: 16px;
-  background: var(--primary); color: #fff; text-decoration: none;
-  font-weight: 800; font-size: 16px; transition: .3s;
-  box-shadow: 0 8px 20px rgba(11,61,145,0.2); margin-top: 20px;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 15px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(11, 61, 145, 0.25);
 }
-.btn-back:hover { background: #082c6b; transform: translateY(-2px); }
 
-.error-state { background: var(--card-bg); padding: 40px; text-align: center; border-radius: 30px; max-width: 450px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
-.error-state h2 { color: var(--danger); font-size: 22px; margin-bottom: 10px; }
-.error-state p { color: var(--text-muted); font-weight: 600; }
+.btn-back:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(11, 61, 145, 0.35);
+}
+
+.btn-copy {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-copy.visible {
+  display: inline-flex;
+}
+
+.btn-copy:hover {
+  background: #bbf7d0;
+}
+
+/* شاشة الخطأ */
+.error-state {
+  background: var(--card-bg);
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 28px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.error-state h2 {
+  color: var(--danger);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.error-state p {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 400px) {
+  .specs-grid, .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
 
-<div class="device-card" id="app"></div>
+<div class="device-card protected" id="app"></div>
 <div class="error-state" id="errorBox" style="display:none;"></div>
 
 <script src="data.js"></script>
 <script>
 sessionStorage.removeItem('isLoggedIn');
 
-const WARRANTY_PIN = "2007"; // الرقم السري لعرض بيانات الضمان 
+const WARRANTY_PIN = "2007"; // الرقم السري لعرض بيانات الضمان وفتح النسخ
+let isWarrantyUnlocked = false;
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlId = urlParams.get('id');
 const app = document.getElementById('app');
 const errorBox = document.getElementById('errorBox');
 
+// منع النسخ والاختصارات وكليك يمين طالما الضمان مقفول
+document.addEventListener('copy', (e) => {
+  if (!isWarrantyUnlocked && !document.activeElement?.closest('#pinInput')) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener('contextmenu', (e) => {
+  if (!isWarrantyUnlocked && !e.target.closest('#pinInput')) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!isWarrantyUnlocked && (e.ctrlKey || e.metaKey) && ['c', 'C', 'u', 'U', 's', 'S'].includes(e.key)) {
+    if (document.activeElement?.id !== 'pinInput') {
+      e.preventDefault();
+    }
+  }
+});
+
+function getColorBackground(colorText) {
+  if (!colorText || colorText === 'غير محدد' || colorText === '-') {
+    return 'linear-gradient(135deg, #cbd5e1, #94a3b8)';
+  }
+  const map = {
+    'أبيض': '#ffffff',
+    'أبيض مقوس': '#f8fafc',
+    'أسود': '#1e293b',
+    'أسمر': '#334155',
+    'أزرق': '#2563eb',
+    'لبني': '#38bdf8',
+    'كحلي': '#1e3a8a',
+    'أخضر': '#16a34a',
+    'زيتي': '#4d7c0f',
+    'بني': '#78350f',
+    'عسلي': '#d97706',
+    'رصاصي': '#64748b',
+    'بينك': '#f472b6'
+  };
+
+  if (colorText.includes('*')) {
+    const parts = colorText.split('*').map(p => p.trim());
+    const c1 = map[parts[0]] || '#cbd5e1';
+    const c2 = map[parts[1]] || '#94a3b8';
+    return `linear-gradient(135deg, ${c1} 50%, ${c2} 50%)`;
+  }
+  return map[colorText.trim()] || '#cbd5e1';
+}
+
 function showDevice(dev) {
   app.style.display = 'block';
   errorBox.style.display = 'none';
-  
-  // حساب حالة الضمان
-  let warrantyStatus = "غير محدد";
-  let warrantyClass = "status-active";
+  isWarrantyUnlocked = false;
+  app.classList.remove('unlocked');
+  app.classList.add('protected');
+
+  let warrantyStatus = "غير مسجل";
+  let warrantyClass = "status-unknown";
   if (dev.warranty_expiry) {
     const expiryDate = new Date(dev.warranty_expiry);
     const today = new Date();
-    if (expiryDate >= today) {
-      warrantyStatus = "ساري ✅";
-      warrantyClass = "status-active";
-    } else {
-      warrantyStatus = "منتهي ❌";
-      warrantyClass = "status-expired";
+    if (!isNaN(expiryDate)) {
+      if (expiryDate >= today) {
+        warrantyStatus = "ساري ✅";
+        warrantyClass = "status-active";
+      } else {
+        warrantyStatus = "منتهي ❌";
+        warrantyClass = "status-expired";
+      }
     }
   }
 
-  // بناء مسار الصورة أوتوماتيك من الـ ID
-  let imageContent = '';
-  const imagePath = dev.image ? dev.image : `images/${dev.id}.png`;
-  
-  imageContent = `<img src="${imagePath}" alt="${dev.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'device-image-placeholder\\'>${dev.name.charAt(0)}</div>';">`;
+  const isPaused = (dev.morning_tech && dev.morning_tech.includes('موقوف')) ||
+                   (dev.evening_tech && dev.evening_tech.includes('موقوف'));
 
-  const branchName = dev.branch ? dev.branch : 'غير محدد';
-  const morningTech = dev.morning_tech || '-';
-  const eveningTech = dev.evening_tech || '-';
-  const purchaseDate = dev.purchase_date || '-';
-  const warrantyPeriod = dev.warranty_period || '-';
-  const warrantyExpiry = dev.warranty_expiry || '-';
+  const imagePath = dev.image ? dev.image : `images/${dev.id}.png`;
+  const imageContent = `<img src="${imagePath}" alt="${dev.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'device-image-placeholder\\'>${dev.name.charAt(0)}</div>';">`;
+
+  const powerVal = dev.type && dev.type !== '-' ? dev.type : 'قياسي';
+  const modelVal = dev.model || '-';
+  const colorVal = dev.color || 'غير محدد';
+  const colorBg = getColorBackground(colorVal);
+  const branchName = dev.branch || 'غير محدد';
+  const partitionVal = dev.partition || '-';
+  const morningTech = dev.morning_tech || 'غير محدد';
+  const eveningTech = dev.evening_tech || 'غير محدد';
+  const purchaseDate = dev.purchase_date || 'غير مسجل';
+  const warrantyPeriod = dev.warranty_period || 'غير مسجل';
+  const warrantyExpiry = dev.warranty_expiry || 'غير مسجل';
 
   app.innerHTML = `
     <div class="card-header">
+      <div class="top-bar">
+        <div class="status-pill ${isPaused ? 'paused' : ''}">
+          <span class="dot"></span>
+          <span>${isPaused ? 'متوقف مؤقتاً' : 'مسجل بالنظام'}</span>
+        </div>
+        <div class="brand-wrap">
+          <div class="header-logo">ETQAN <span>+</span> ROSA</div>
+          <div class="logo-sub">PRECISE MAINTENANCE, SUPERIOR CARE</div>
+        </div>
+      </div>
+
       <div class="device-image-container">
         ${imageContent}
       </div>
-      <div class="header-logo">ETQAN <span>+</span> ROSA</div>
-      <div class="logo-sub">PRECISE MAINTENANCE, SUPERIOR CARE</div>
+
       <div class="id-badge">#${dev.id}</div>
     </div>
+
     <div class="card-body">
       <h1 class="device-name">${dev.name}</h1>
-      
-      <div class="data-grid">
-        <div class="data-row"><div class="data-label"><i>⚡</i> القوة</div><div class="data-value">${dev.type}</div></div>
-        <div class="data-row"><div class="data-label"><i>⚙️</i> الموديل</div><div class="data-value">${dev.model}</div></div>
-        <div class="data-row"><div class="data-label"><i>🏢</i> الفرع</div><div class="data-value">${branchName}</div></div>
-        <div class="data-row"><div class="data-label"><i>🧩</i> البرتشن</div><div class="data-value">${dev.partition}</div></div>
+      <div class="device-subtitle">موديل ${modelVal} • ${colorVal}</div>
+
+      <div class="location-banner">
+        <div class="loc-item">
+          <div class="loc-label">🏢 الفرع</div>
+          <div class="loc-val">${branchName}</div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-label">🧩 رقم البرتشن</div>
+          <div class="loc-val">${partitionVal}</div>
+        </div>
       </div>
 
-      <!-- فريق العمل على الجهاز -->
-      <div class="section-title">👥 فريق العمل على الجهاز</div>
-      <div class="data-grid">
-        <div class="data-row"><div class="data-label"><i>🌅</i> تكنشن صباحي</div><div class="data-value">${morningTech}</div></div>
-        <div class="data-row"><div class="data-label"><i>🌙</i> تكنشن مسائي</div><div class="data-value">${eveningTech}</div></div>
+      <div class="specs-grid">
+        <div class="spec-box">
+          <div class="spec-title">⚡ قوة / نوع الجهاز</div>
+          <div class="spec-val">${powerVal}</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-title">⚙️ الموديل</div>
+          <div class="spec-val">${modelVal}</div>
+        </div>
+        <div class="spec-box" style="grid-column: span 2;">
+          <div class="spec-title">🎨 لون الجهاز</div>
+          <div class="spec-val">
+            <span class="color-swatch" style="background: ${colorBg};"></span>
+            <span>${colorVal}</span>
+          </div>
+        </div>
       </div>
 
-      <div class="section-title" style="margin-top: 30px;">🛡️ بيانات الضمان (محمية)</div>
+      <div class="section-title">
+        <span>👥 فريق العمل المسؤول</span>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-shift">🌅 الشيفت الصباحي</div>
+          <div class="team-names ${morningTech.includes('موقوف') ? 'paused-flag' : ''}">${morningTech}</div>
+        </div>
+        <div class="team-card">
+          <div class="team-shift">🌙 الشيفت المسائي</div>
+          <div class="team-names ${eveningTech.includes('موقوف') ? 'paused-flag' : ''}">${eveningTech}</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>🛡️ بيانات الضمان</span>
+        <span style="font-size:11px; color:var(--text-muted); font-weight:700;">محمي برقم سري</span>
+      </div>
       <div class="warranty-section" id="warrantySection">
         <div id="pinRequest">
-          <p style="font-size: 14px; color: var(--text-muted); font-weight: 600;">أدخل الرقم السري لعرض بيانات الضمان</p>
+          <p style="font-size: 13px; color: var(--text-muted); font-weight: 700;">أدخل الرقم السري لإظهار بيانات الضمان وتفعيل النسخ</p>
           <div class="pin-input-group">
-            <input type="password" id="pinInput" placeholder="****" maxlength="6" onkeypress="handlePinEnter(event, '${dev.id}')">
-            <button onclick="checkPin('${dev.id}')">تأكيد</button>
+            <input type="password" id="pinInput" placeholder="••••" maxlength="6" onkeypress="handlePinEnter(event)">
+            <button onclick="checkPin()">فتح</button>
           </div>
           <div class="error-text" id="pinError">❌ الرقم السري غير صحيح!</div>
         </div>
-        
+
         <div class="warranty-box" id="warrantyBox">
           <div class="warranty-row"><span>تاريخ الشراء:</span> <span>${purchaseDate}</span></div>
           <div class="warranty-row"><span>فترة الضمان:</span> <span>${warrantyPeriod}</span></div>
@@ -230,45 +775,64 @@ function showDevice(dev) {
         </div>
       </div>
 
-      <a href="index.html" class="btn-back">← العودة للصفحة الرئيسية</a>
+      <div class="actions-bar">
+        <a href="index.html" class="btn-back">← العودة للقائمة الرئيسية</a>
+        <button type="button" class="btn-copy" id="copyBtn" onclick="copyDeviceSummary(${dev.id})">📋 نسخ</button>
+      </div>
     </div>
   `;
 }
 
-function checkPin(deviceId) {
+function checkPin() {
   const enteredPin = document.getElementById('pinInput').value;
   const errorText = document.getElementById('pinError');
   const warrantyBox = document.getElementById('warrantyBox');
   const pinRequest = document.getElementById('pinRequest');
   const section = document.getElementById('warrantySection');
+  const copyBtn = document.getElementById('copyBtn');
 
   if (enteredPin === WARRANTY_PIN) {
+    isWarrantyUnlocked = true;
+    app.classList.remove('protected');
+    app.classList.add('unlocked');
     pinRequest.style.display = 'none';
     warrantyBox.classList.add('show');
     section.classList.add('unlocked');
+    copyBtn.classList.add('visible');
   } else {
     errorText.style.display = 'block';
     document.getElementById('pinInput').value = '';
   }
 }
 
-function handlePinEnter(event, deviceId) {
-  if (event.key === 'Enter') checkPin(deviceId);
+function handlePinEnter(event) {
+  if (event.key === 'Enter') checkPin();
 }
 
-// التشغيل الأولي: التحقق من وجود ID في الرابط
+function copyDeviceSummary(id) {
+  if (!isWarrantyUnlocked) return;
+  const dev = devices.find(d => d.id == id);
+  if (!dev) return;
+  const text = `جهاز #${dev.id} | ${dev.name} (${dev.model}) - ${dev.color || 'غير محدد'}\nالفرع: ${dev.branch} - برتشن: ${dev.partition}\nالقوة: ${dev.type}\nالضمان: ${dev.warranty_expiry || 'غير مسجل'}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    const oldText = btn.innerHTML;
+    btn.innerHTML = '✅ تم النسخ';
+    setTimeout(() => { btn.innerHTML = oldText; }, 1800);
+  });
+}
+
 if (urlId) {
   const dev = devices.find(d => d.id == urlId);
   if (dev) {
     showDevice(dev);
   } else {
     errorBox.style.display = 'block';
-    errorBox.innerHTML = `<h2>❌ الجهاز غير موجود!</h2><p>رقم الجهاز (${urlId}) غير مسجل.</p>`;
+    errorBox.innerHTML = `<h2>❌ الجهاز غير موجود!</h2><p>رقم الجهاز (${urlId}) غير مسجل في قاعدة البيانات.</p><a href="index.html" class="btn-back">← العودة للصفحة الرئيسية</a>`;
   }
 } else {
-  // لو مفيش ID في الرابط، تظهر رسالة خطأ
   errorBox.style.display = 'block';
-  errorBox.innerHTML = `<h2>⚠️ لم يتم تحديد جهاز!</h2><p>الرجاء مسح QR Code صالح للجهاز.</p>`;
+  errorBox.innerHTML = `<h2>⚠️ لم يتم تحديد جهاز!</h2><p>الرجاء مسح رمز QR Code الخاص بالجهاز لعرض بطاقته.</p><a href="index.html" class="btn-back">← الذهاب للصفحة الرئيسية</a>`;
 }
 </script>
 </body>
