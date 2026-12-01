@@ -5,135 +5,572 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لوحة مدير الفرع | ETQAN + ROSA</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #0b3d91;
+  --primary-light: #1e56b8;
   --secondary: #c2185b;
-  --bg-dark: #0f172a; 
-  --bg-card: rgba(30, 41, 59, 0.7); 
+  --bg-dark: #090d16;
+  --bg-card: rgba(21, 30, 49, 0.85);
+  --bg-surface: rgba(15, 23, 42, 0.72);
   --text-light: #f8fafc;
   --text-muted: #94a3b8;
-  --border-glow: rgba(255, 255, 255, 0.1);
-  --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --border-glow: rgba(148, 163, 184, 0.18);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
 
-* { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
-body { 
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
   background-color: var(--bg-dark);
-  background-image: radial-gradient(circle at 15% 50%, rgba(11, 61, 145, 0.15), transparent 25%),
-                    radial-gradient(circle at 85% 30%, rgba(194, 24, 91, 0.15), transparent 25%);
-  color: var(--text-light); 
-  padding: 20px; 
-  min-height: 100vh; 
-}
-
-/* شاشة القفل */
-#pinScreen {
-  position: fixed; inset: 0; background: var(--bg-dark);
-  display: flex; justify-content: center; align-items: center; z-index: 9999;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.25), transparent 36%),
+    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.22), transparent 36%),
+    linear-gradient(180deg, #090d16 0%, #0f172a 100%);
+  color: var(--text-light);
   padding: 20px;
+  min-height: 100vh;
 }
-.pin-box {
-  background: var(--bg-card); backdrop-filter: blur(16px);
-  padding: 40px; border-radius: 24px; width: 100%; max-width: 400px;
-  box-shadow: var(--shadow); border: 1px solid var(--border-glow);
-  border-top: 5px solid var(--secondary); text-align: center;
-  animation: popIn 0.5s ease-out;
-}
-@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.pin-box h2 { color: #fff; font-size: 24px; margin-bottom: 10px; }
-.pin-box p { color: var(--text-muted); font-size: 14px; margin-bottom: 25px; }
-.pin-box input {
-  width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--border-glow);
-  background: rgba(15, 23, 42, 0.6); color: #fff; font-size: 20px; text-align: center;
-  letter-spacing: 10px; font-weight: bold; margin-bottom: 15px; font-family: 'Cairo';
-}
-.pin-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11,61,145,0.3); }
-.pin-box button {
-  width: 100%; padding: 15px; border: none; border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), #1a237e); color: #fff;
-  font-family: 'Cairo'; font-weight: 700; font-size: 16px; cursor: pointer;
-  transition: .3s; box-shadow: 0 4px 15px rgba(11,61,145,0.4);
-}
-.pin-box button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(11,61,145,0.6); }
-.pin-error { color: #ff4081; font-size: 14px; font-weight: 700; margin-top: 10px; display: none; }
 
-/* المحتوى الرئيسي (مخفي في البداية) */
-#mainContent { display: none; max-width: 1400px; margin: auto; }
+/* شاشة اختيار الفرع وإدخال PIN */
+#authScreen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(11, 61, 145, 0.28), rgba(9, 13, 22, 0.98) 72%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  overflow-y: auto;
+}
 
-/* الهيدر */
+.auth-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  padding: 34px 28px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-glow);
+  border-top: 4px solid var(--secondary);
+  text-align: center;
+  animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95) translateY(12px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.role-badge {
+  display: inline-block;
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff6b9d;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+}
+
+.auth-box h2 {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.auth-box .sub {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.branch-pick-btn {
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.branch-pick-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+  background: rgba(11, 61, 145, 0.32);
+}
+
+.branch-pick-btn small {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+#pinStep {
+  display: none;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+.selected-branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 61, 145, 0.32);
+  color: #7cc4fa;
+  border: 1px solid rgba(100, 181, 246, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+.pin-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #fff;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 10px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  outline: none;
+}
+
+.pin-input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(11, 61, 145, 0.28);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-weight: 800;
+  font-size: 15.5px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-back-branch {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glow);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-back-branch:hover {
+  color: #fff;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.pin-error {
+  color: #ff6b9d;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 10px;
+  display: none;
+}
+
+/* المحتوى الرئيسي */
+#mainContent {
+  display: none;
+  max-width: 1400px;
+  margin: auto;
+}
+
 .main-header {
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--bg-card); backdrop-filter: blur(16px);
-  padding: 15px 30px; border-radius: 20px;
-  box-shadow: var(--shadow); margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  padding: 16px 26px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
   border: 1px solid var(--border-glow);
   border-top: 4px solid var(--secondary);
 }
-.logo-area { display: flex; align-items: center; gap: 20px; }
-.logo-img { height: 70px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); }
-.header-text h1 { font-size: 24px; color: #fff; font-weight: 900; letter-spacing: 1px;}
-.header-text h2 { font-size: 16px; color: var(--secondary); font-weight: 700; margin-top: 4px;}
-.header-text p { font-size: 12px; color: var(--text-muted); font-weight: 700; letter-spacing: 2px; margin-top: 4px;}
 
-/* عنوان الفرع */
-.branch-title {
-  background: var(--bg-card); backdrop-filter: blur(10px);
-  padding: 20px; border-radius: 16px; box-shadow: var(--shadow);
-  margin-bottom: 30px; text-align: center; border: 1px solid var(--border-glow);
-  border-right: 5px solid var(--secondary);
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
-.branch-title h1 { color: #fff; font-size: 26px; margin-bottom: 5px;}
-.branch-title p { color: var(--text-muted); font-size: 14px; font-weight: 600;}
 
-/* أدوات البحث */
-.toolbar { display: flex; gap: 15px; flex-wrap: wrap; background: var(--bg-card); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 30px; align-items: center; border: 1px solid var(--border-glow); }
-.search-box { position: relative; flex: 2; min-width: 250px; }
-.search-box .search-icon { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 18px;}
-.search-box input { width: 100%; padding: 15px 45px 15px 20px; border: 1px solid var(--border-glow); border-radius: 12px; font-family: 'Cairo'; font-size: 15px; background: rgba(15, 23, 42, 0.6); color: #fff; transition: all 0.3s; }
-.search-box input::placeholder { color: var(--text-muted); }
-.search-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11,61,145,0.3); }
+.logo-img {
+  height: 62px;
+  object-fit: contain;
+}
 
-/* شبكة الأجهزة */
-.devices { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; align-items: stretch; }
-.card { background: var(--bg-card); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; box-shadow: var(--shadow); cursor: pointer; transition: all 0.3s ease; border: 1px solid var(--border-glow); position: relative; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; animation: fadeIn 0.5s ease-out forwards; opacity: 0; height: 100%; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.5); border-color: rgba(255,255,255,0.3); background: rgba(30, 41, 59, 0.9); }
-.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-.badge { background: rgba(194, 24, 91, 0.2); color: #ff4081; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; border: 1px solid rgba(194, 24, 91, 0.3);}
-.branch-tag { background: rgba(11, 61, 145, 0.3); color: #64b5f6; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; border: 1px solid rgba(11, 61, 145, 0.5);}
-.card h3 { font-size: 20px; color: #fff; margin-bottom: 20px; border-bottom: 1px solid var(--border-glow); padding-bottom: 15px; font-weight: 900; min-height: 60px;}
-.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; flex-grow: 1; }
-.info-item { font-size: 14px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 6px;}
-.info-item span { color: #fff; font-weight: 800; }
-.info-item.full-width { grid-column: 1 / -1; }
-.empty { grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-muted); font-size: 18px; font-weight: 700; }
+.header-text h1 {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 900;
+}
 
-/* التجاوب */
+.header-text h2 {
+  font-size: 14px;
+  color: #ff6b9d;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.header-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary-light);
+  color: #fff;
+}
+
+.btn-logout {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 157, 0.35);
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff85b1;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-logout:hover {
+  background: rgba(194, 24, 91, 0.28);
+}
+
+.branch-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--secondary);
+  border-radius: 18px;
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.branch-banner h1 {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.branch-banner p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.mgr-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mgr-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--primary-light);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.mgr-stat span {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.mgr-stat label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  align-items: center;
+  border: 1px solid var(--border-glow);
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 42px 12px 16px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 14.5px;
+  background: var(--bg-surface);
+  color: #fff;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--primary-light);
+}
+
+.toolbar select {
+  padding: 12px 14px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  color: #fff;
+  min-width: 145px;
+  cursor: pointer;
+  outline: none;
+}
+
+.toolbar select option {
+  background: #0f172a;
+  color: #fff;
+}
+
+.devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: all 0.28s ease;
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 157, 0.45);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  background: rgba(194, 24, 91, 0.18);
+  color: #ff6b9d;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+  direction: ltr;
+}
+
+.branch-tag {
+  background: rgba(11, 61, 145, 0.32);
+  color: #7cc4fa;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.card h3 {
+  font-size: 19px;
+  color: #fff;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-glow);
+  font-weight: 900;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.info-pill {
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.info-pill span {
+  color: #f1f5f9;
+  font-weight: 800;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px solid var(--border-glow);
+  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+@media (max-width: 992px) {
+  .mgr-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 768px) {
-  .main-header { flex-direction: column; text-align: center; gap: 15px; padding: 20px; }
+  body { padding: 12px; }
+  .main-header { flex-direction: column; text-align: center; padding: 18px; }
   .logo-area { flex-direction: column; gap: 10px; }
   .devices { grid-template-columns: 1fr; }
-  .card { padding: 20px; }
-  .search-box { flex: 1 1 100%; }
+}
+
+@media (max-width: 600px) {
+  .mgr-stats { grid-template-columns: 1fr; }
+  .branch-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
 <body>
 
-<!-- شاشة إدخال الـ PIN -->
-<div id="pinScreen">
-  <div class="pin-box">
+<div id="authScreen">
+  <div class="auth-box">
+    <div class="role-badge">BRANCH MANAGER PORTAL</div>
     <h2>🔒 لوحة مدير الفرع</h2>
-    <p id="branchNameText">جاري التحقق...</p>
-    <input type="password" id="branchPin" placeholder="****" maxlength="6" onkeypress="handlePinEnter(event)">
-    <button onclick="checkBranchPin()">دخول</button>
-    <div class="pin-error" id="pinError">❌ الرقم السري غير صحيح!</div>
+    <p class="sub" id="authSubText">اختر الفرع التابع له أولاً ثم أدخل الرقم السري</p>
+
+    <!-- الخطوة 1: اختيار الفرع -->
+    <div id="branchStep">
+      <div class="branch-grid" id="branchGrid"></div>
+    </div>
+
+    <!-- الخطوة 2: إدخال الرقم السري للفرع المختار -->
+    <div id="pinStep">
+      <div class="selected-branch-pill">🏢 فرع: <span id="selectedBranchLabel"></span></div>
+      <p class="sub" style="margin-bottom:14px;">أدخل الرقم السري الخاص بمدير الفرع</p>
+      <input type="password" class="pin-input" id="branchPin" placeholder="••••" maxlength="6" onkeypress="handlePinEnter(event)">
+      <button type="button" class="btn-primary" onclick="checkBranchPin()">دخول للوحة الفرع</button>
+      <button type="button" class="btn-back-branch" onclick="backToBranches()">↩ تغيير الفرع</button>
+      <div class="pin-error" id="pinError">❌ الرقم السري غير صحيح!</div>
+    </div>
   </div>
 </div>
 
-<!-- المحتوى الرئيسي (مخفي في البداية) -->
 <div id="mainContent">
   <header class="main-header">
     <div class="logo-area">
@@ -144,15 +581,27 @@ body {
         <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
       </div>
     </div>
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" onclick="openBranchSelector()">🏢 اختيار فرع آخر</button>
+      <button type="button" class="btn-logout" onclick="logoutBranch()">🔒 خروج</button>
+    </div>
   </header>
 
-  <div class="branch-title" id="branchTitle"></div>
+  <div class="branch-banner" id="branchTitle"></div>
+
+  <div class="mgr-stats" id="mgrStats"></div>
 
   <div class="toolbar">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="search" placeholder="ابحث برقم الكود (ID)، الاسم، أو الموديل..." oninput="applyFilter()">
+      <input type="text" id="search" placeholder="ابحث برقم الكود (ID)، الاسم، الموديل، البرتشن، أو الفني..." oninput="applyFilter()">
     </div>
+    <select id="filterPartition" onchange="applyFilter()">
+      <option value="">كل البرتشنات</option>
+    </select>
+    <select id="filterModel" onchange="applyFilter()">
+      <option value="">كل الموديلات</option>
+    </select>
   </div>
 
   <div class="devices" id="devices"></div>
@@ -160,10 +609,6 @@ body {
 
 <script src="data.js"></script>
 <script>
-// ==========================================
-// 1. إعدادات PIN لكل فرع
-// ==========================================
-// غيّر أرقام الـ PIN زي ما تحب
 const BRANCH_PINS = {
   "المنصورة": "0010",
   "طنطا": "0020",
@@ -173,41 +618,79 @@ const BRANCH_PINS = {
   "المحلة": "0060",
   "شبين الكوم": "0070",
   "جليم": "0080",
-  "دمنهور":"0090",
+  "دمنهور": "0090",
   "غير محدد": "0000"
 };
 
-const urlParams = new URLSearchParams(window.location.search);
-const branchName = urlParams.get('branch');
+let selectedBranch = null;
 let branchDevices = [];
 
-// عرض اسم الفرع في شاشة القفل
-if (branchName) {
-  document.getElementById('branchNameText').textContent = `أدخل الرقم السري لفرع: ${branchName}`;
-} else {
-  document.getElementById('branchNameText').textContent = '❌ خطأ: لم يتم تحديد فرع في الرابط';
-  document.getElementById('branchPin').disabled = true;
+function getSourceDevices() {
+  return (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
 }
 
-// دالة التحقق من الـ PIN
+function renderBranchButtons() {
+  const grid = document.getElementById('branchGrid');
+  const allDevs = getSourceDevices();
+  grid.innerHTML = '';
+
+  Object.keys(BRANCH_PINS).forEach(bName => {
+    const count = allDevs.filter(d => (d.branch || 'غير محدد') === bName).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'branch-pick-btn';
+    btn.innerHTML = `<span>🏢 ${bName}</span><small>${count} جهاز</small>`;
+    btn.onclick = () => selectBranch(bName);
+    grid.appendChild(btn);
+  });
+}
+
+function selectBranch(bName) {
+  selectedBranch = bName;
+  if (sessionStorage.getItem('loggedBranch') === bName) {
+    showMainForBranch(bName);
+    return;
+  }
+  document.getElementById('branchStep').style.display = 'none';
+  document.getElementById('pinStep').style.display = 'block';
+  document.getElementById('selectedBranchLabel').textContent = bName;
+  document.getElementById('authSubText').textContent = 'أدخل الكود السري لفتح بيانات الفرع';
+  document.getElementById('pinError').style.display = 'none';
+  const pinInput = document.getElementById('branchPin');
+  pinInput.value = '';
+  setTimeout(() => pinInput.focus(), 50);
+}
+
+function backToBranches() {
+  selectedBranch = null;
+  document.getElementById('pinStep').style.display = 'none';
+  document.getElementById('branchStep').style.display = 'block';
+  document.getElementById('authSubText').textContent = 'اختر الفرع التابع له أولاً ثم أدخل الرقم السري';
+  document.getElementById('pinError').style.display = 'none';
+}
+
+function openBranchSelector() {
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'flex';
+  backToBranches();
+  renderBranchButtons();
+}
+
+function logoutBranch() {
+  sessionStorage.removeItem('loggedBranch');
+  openBranchSelector();
+}
+
 function checkBranchPin() {
-  const enteredPin = document.getElementById('branchPin').value;
+  const enteredPin = document.getElementById('branchPin').value.trim();
   const errorText = document.getElementById('pinError');
-  
-  // التأكد من وجود الفرع وإن الـ PIN مطابق
-  if (branchName && BRANCH_PINS[branchName] && enteredPin === BRANCH_PINS[branchName]) {
-    // PIN صح: إخفاء الشاشة وإظهار المحتوى
-    document.getElementById('pinScreen').style.display = 'none';
-    document.getElementById('mainContent').style.display = 'block';
-    
-    // حفظ حالة الدخول لهذا الفرع عشان لو عمل تحديث للصفحة ميطالبوش بالباسورد تاني
-    sessionStorage.setItem('loggedBranch', branchName);
-    
-    initPage();
+  if (selectedBranch && BRANCH_PINS[selectedBranch] && enteredPin === BRANCH_PINS[selectedBranch]) {
+    sessionStorage.setItem('loggedBranch', selectedBranch);
+    showMainForBranch(selectedBranch);
   } else {
-    // PIN غلط أو الفرع مش موجود
     errorText.style.display = 'block';
     document.getElementById('branchPin').value = '';
+    document.getElementById('branchPin').focus();
   }
 }
 
@@ -215,52 +698,72 @@ function handlePinEnter(event) {
   if (event.key === 'Enter') checkBranchPin();
 }
 
-// التحقق من إنه سجل دخول قبل كده في نفس الجلسة لنفس الفرع
-if (branchName && sessionStorage.getItem('loggedBranch') === branchName) {
-  document.getElementById('pinScreen').style.display = 'none';
+function showMainForBranch(bName) {
+  selectedBranch = bName;
+  document.getElementById('authScreen').style.display = 'none';
   document.getElementById('mainContent').style.display = 'block';
   initPage();
 }
 
-// ==========================================
-// 2. تشغيل الصفحة
-// ==========================================
 function initPage() {
-  branchDevices = devices.filter(d => (d.branch || 'غير محدد') === branchName);
-  
+  const sourceDevices = getSourceDevices();
+  branchDevices = sourceDevices.filter(d => (d.branch || 'غير محدد') === selectedBranch);
+
+  const partitions = [...new Set(branchDevices.map(d => d.partition).filter(Boolean))].sort();
+  const models = [...new Set(branchDevices.map(d => d.model).filter(Boolean))].sort();
+  const staffedCount = branchDevices.filter(d => d.morning_tech || d.evening_tech).length;
+
+  document.getElementById('filterPartition').innerHTML =
+    '<option value="">كل البرتشنات</option>' + partitions.map(p => `<option value="${p}">${p}</option>`).join('');
+  document.getElementById('filterModel').innerHTML =
+    '<option value="">كل الموديلات</option>' + models.map(m => `<option value="${m}">${m}</option>`).join('');
+
   document.getElementById('branchTitle').innerHTML = `
-    <h1>🏢 ${branchName}</h1>
-    <p>عدد الأجهزة: ${branchDevices.length}</p>
+    <div>
+      <h1>🏢 ${selectedBranch}</h1>
+      <p>متابعة أجهزة الفرع وتوزيعها على البرتشنات والورديات</p>
+    </div>
+    <div style="font-size:15px; font-weight:900; color:#7cc4fa;">إجمالي أجهزة الفرع: ${branchDevices.length}</div>
   `;
 
-  renderDevices(branchDevices);
+  document.getElementById('mgrStats').innerHTML = `
+    <div class="mgr-stat"><span>${branchDevices.length}</span><label>أجهزة الفرع</label></div>
+    <div class="mgr-stat"><span>${partitions.length}</span><label>البرتشنات النشطة</label></div>
+    <div class="mgr-stat"><span>${models.length}</span><label>الموديلات المتوفرة</label></div>
+    <div class="mgr-stat"><span>${staffedCount}</span><label>أجهزة لها فنيون محددون</label></div>
+  `;
+
+  applyFilter();
 }
 
 function renderDevices(list) {
   const container = document.getElementById('devices');
   container.innerHTML = '';
-  
   if (list.length === 0) {
-    container.innerHTML = '<div class="empty">لا توجد أجهزة مطابقة لبحثك 🔍</div>';
+    container.innerHTML = '<div class="empty">لا توجد أجهزة مطابقة لبحثك أو الفلترة الحالية 🔍</div>';
     return;
   }
 
   list.forEach((dev, index) => {
     const card = document.createElement('a');
     card.className = 'card';
-    card.style.animationDelay = `${index * 0.05}s`;
-    card.href = `device.html?id=${dev.id}`; 
-    
+    card.style.animationDelay = `${Math.min(index * 0.03, 0.35)}s`;
+    card.href = `device.html?id=${dev.id}`;
+    const morning = dev.morning_tech || '-';
+    const evening = dev.evening_tech || '-';
     card.innerHTML = `
       <div class="card-head">
-        <span class="badge">ID: ${dev.id}</span>
+        <span class="badge">#${dev.id}</span>
         <span class="branch-tag">${dev.branch || 'غير محدد'}</span>
       </div>
       <h3>${dev.name}</h3>
       <div class="info-grid">
-        <div class="info-item">⚡ <b>القوة:</b> <span>${dev.type}</span></div>
-        <div class="info-item">⚙️ <b>الموديل:</b> <span>${dev.model}</span></div>
-        <div class="info-item full-width">🧩 <b>البرتشن:</b> <span>${dev.partition}</span></div>
+        <div class="info-pill">⚡ القوة: <span>${dev.type || '-'}</span></div>
+        <div class="info-pill">⚙️ الموديل: <span>${dev.model || '-'}</span></div>
+        <div class="info-pill">🧩 البرتشن: <span>${dev.partition || '-'}</span></div>
+        <div class="info-pill">🎨 اللون: <span>${dev.color || '-'}</span></div>
+        <div class="info-pill">🌅 صباحي: <span>${morning}</span></div>
+        <div class="info-pill">🌇 مسائي: <span>${evening}</span></div>
       </div>
     `;
     container.appendChild(card);
@@ -269,18 +772,26 @@ function renderDevices(list) {
 
 function applyFilter() {
   const q = document.getElementById('search').value.trim().toLowerCase();
-  
-  if (!q) {
-    renderDevices(branchDevices);
-    return;
-  }
+  const part = document.getElementById('filterPartition').value;
+  const model = document.getElementById('filterModel').value;
 
   const filtered = branchDevices.filter(d => {
-    const hay = `${d.id} ${d.name} ${d.type} ${d.model} ${d.partition}`.toLowerCase();
-    return hay.includes(q);
+    if (part && (d.partition || '') !== part) return false;
+    if (model && (d.model || '') !== model) return false;
+    if (q) {
+      const hay = `${d.id} ${d.name} ${d.type || ''} ${d.model || ''} ${d.partition || ''} ${d.color || ''} ${d.morning_tech || ''} ${d.evening_tech || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
   });
-  
   renderDevices(filtered);
+}
+
+renderBranchButtons();
+
+const savedBranch = sessionStorage.getItem('loggedBranch');
+if (savedBranch && BRANCH_PINS[savedBranch]) {
+  showMainForBranch(savedBranch);
 }
 </script>
 </body>

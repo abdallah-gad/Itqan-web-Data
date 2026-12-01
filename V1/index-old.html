@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETQAN + ROSA | نظام توزيع الأجهزة</title>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0b3d91;
+  --primary-light: #1e56b8;
+  --secondary: #c2185b;
+  --secondary-light: #e91e63;
+  --bg-dark: #090d16;
+  --bg-card: rgba(21, 30, 49, 0.82);
+  --bg-surface: rgba(15, 23, 42, 0.65);
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-glow: rgba(148, 163, 184, 0.16);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.25), transparent 36%),
+    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.22), transparent 36%),
+    linear-gradient(180deg, #090d16 0%, #0f172a 100%);
+  color: var(--text-light);
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  display: none;
+}
+
+/* شاشة القفل */
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(11, 61, 145, 0.28), rgba(9, 13, 22, 0.98) 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.login-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  padding: 38px 32px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 410px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-glow);
+  border-top: 4px solid var(--secondary);
+  text-align: center;
+  animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.94) translateY(14px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.login-badge {
+  display: inline-block;
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff6b9d;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+}
+
+.login-box h2 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.login-box p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #fff;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 10px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.login-box input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(11, 61, 145, 0.28);
+}
+
+.login-box button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 8px 20px rgba(11, 61, 145, 0.35);
+}
+
+.login-box button:hover {
+  transform: translateY(-2px);
+}
+
+.login-error {
+  color: #ff6b9d;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 10px;
+  display: none;
+}
+
+/* الهيدر الموحد */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  padding: 16px 26px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  border: 1px solid var(--border-glow);
+  border-top: 4px solid var(--secondary);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo-img {
+  height: 62px;
+  object-fit: contain;
+}
+
+.header-text h1 {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.header-text h2 {
+  font-size: 14px;
+  color: #ff6b9d;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.header-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.date-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid var(--border-glow);
+}
+
+.btn-nav {
+  background: rgba(11, 61, 145, 0.35);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13.5px;
+  border: 1px solid rgba(100, 181, 246, 0.35);
+  transition: 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-nav:hover {
+  background: rgba(11, 61, 145, 0.6);
+  transform: translateY(-1px);
+}
+
+/* إحصائيات تفاعلية */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--primary-light);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 157, 0.5);
+  border-right-color: var(--secondary);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(11, 61, 145, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.stat-info span {
+  display: block;
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.stat-info label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: block;
+  font-weight: 700;
+}
+
+/* شريط البحث والفلترة */
+.toolbar {
+  display: none;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  align-items: center;
+  border: 1px solid var(--border-glow);
+}
+
+.toolbar.active {
+  display: flex;
+}
+
+.search-box {
+  position: relative;
+  flex: 2;
+  min-width: 240px;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 42px 12px 16px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 14.5px;
+  background: var(--bg-surface);
+  color: #fff;
+  outline: none;
+  transition: 0.25s;
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-box input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.25);
+}
+
+.toolbar select {
+  padding: 12px 14px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  color: #fff;
+  min-width: 140px;
+  cursor: pointer;
+  outline: none;
+}
+
+.toolbar select option {
+  background: #0f172a;
+  color: #fff;
+}
+
+.btn-print {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 14px;
+  transition: 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-print:hover {
+  transform: translateY(-2px);
+}
+
+/* شريط نتيجة العرض */
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.results-bar strong {
+  color: #fff;
+}
+
+/* شبكة الأجهزة */
+.devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: all 0.28s ease;
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 157, 0.45);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  background: rgba(194, 24, 91, 0.18);
+  color: #ff6b9d;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+  direction: ltr;
+}
+
+.branch-tag {
+  background: rgba(11, 61, 145, 0.32);
+  color: #7cc4fa;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.card h3 {
+  font-size: 19px;
+  color: #fff;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-glow);
+  font-weight: 900;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.info-pill {
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.info-pill span {
+  color: #f1f5f9;
+  font-weight: 800;
+}
+
+.info-pill.full-width {
+  grid-column: 1 / -1;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px solid var(--border-glow);
+  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+@media (max-width: 992px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  body { padding: 12px; }
+  .main-header { flex-direction: column; text-align: center; padding: 18px; }
+  .logo-area { flex-direction: column; gap: 10px; }
+  .stats { grid-template-columns: 1fr; }
+  .devices { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .main-header, .toolbar, .stats, .btn-print, #loginScreen, .results-bar { display: none !important; }
+  .container { display: block !important; max-width: 100%; }
+  .devices { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; background: #fff; color: #000; }
+  .card h3, .info-pill span { color: #000; }
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-badge">ETQAN + ROSA SYSTEM</div>
+    <h2>🔒 دخول النظام</h2>
+    <p>أدخل الرقم السري للوصول إلى لوحة الأجهزة</p>
+    <input type="password" id="adminPin" placeholder="••••" maxlength="6" onkeypress="handleLoginEnter(event)">
+    <button onclick="checkLogin()">دخول للنظام</button>
+    <div class="login-error" id="loginError">❌ الرقم السري غير صحيح!</div>
+  </div>
+</div>
+
+<div class="container" id="mainContent">
+  <header class="main-header">
+    <div class="logo-area">
+      <img src="logo.png" alt="ETQAN + ROSA" class="logo-img" onerror="this.style.display='none';">
+      <div class="header-text">
+        <h1>ETQAN + ROSA</h1>
+        <h2>نظام توزيع الأجهزة</h2>
+        <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="date-badge" id="currentDate"></div>
+      <a href="branches.html" class="btn-nav">🏢 الفروع</a>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar" id="searchToolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="ابحث برقم الكود (ID)، الاسم، الموديل، أو الفرع..." oninput="applyFilter()">
+    </div>
+    <select id="filterBranch" onchange="applyFilter()"><option value="">كل الفروع</option></select>
+    <select id="filterModel" onchange="applyFilter()"><option value="">كل الموديلات</option></select>
+    <select id="filterPower" onchange="applyFilter()"><option value="">كل القوى</option></select>
+    <button class="btn-print" onclick="window.print()"><span>🖨️</span> طباعة</button>
+  </div>
+
+  <div class="results-bar">
+    <div>الأجهزة المعروضة: <strong id="visibleCount">0</strong></div>
+    <div style="font-size:12px;">اضغط على بطاقة «إجمالي الأجهزة» لإظهار/إخفاء أدوات البحث</div>
+  </div>
+
+  <div class="devices" id="devices"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const ADMIN_PIN = "1234";
+
+function checkLogin() {
+  const enteredPin = document.getElementById('adminPin').value;
+  const errorText = document.getElementById('loginError');
+  if (enteredPin === ADMIN_PIN) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    sessionStorage.setItem('isLoggedIn', 'true');
+    initPage();
+  } else {
+    errorText.style.display = 'block';
+    document.getElementById('adminPin').value = '';
+  }
+}
+
+function handleLoginEnter(event) {
+  if (event.key === 'Enter') checkLogin();
+}
+
+if (sessionStorage.getItem('isLoggedIn') === 'true') {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'block';
+  initPage();
+}
+
+function initPage() {
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ar-EG', options);
+  renderStats();
+  fillFilters();
+  renderDevices(devices);
+}
+
+function renderStats() {
+  const branches = [...new Set(devices.map(d => d.branch || 'غير محدد'))];
+  document.getElementById('stats').innerHTML = `
+    <div class="stat" onclick="toggleSearch()">
+      <div class="stat-icon">🖥️</div>
+      <div class="stat-info"><span>${devices.length}</span><label>إجمالي الأجهزة (بحث)</label></div>
+    </div>
+    <div class="stat" onclick="window.location.href='branches.html'">
+      <div class="stat-icon">🏢</div>
+      <div class="stat-info"><span>${branches.length}</span><label>الفروع</label></div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-info"><span>${devices.filter(d => (d.type || '').includes('2')).length}</span><label>أجهزة 2 هيد</label></div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">🔧</div>
+      <div class="stat-info"><span>${devices.filter(d => (d.type || '').includes('4')).length}</span><label>أجهزة 4 هيد</label></div>
+    </div>
+  `;
+}
+
+function fillFilters() {
+  const branches = [...new Set(devices.map(d => d.branch).filter(Boolean))].sort();
+  const models = [...new Set(devices.map(d => d.model).filter(Boolean))].sort();
+  const powers = [...new Set(devices.map(d => d.type).filter(Boolean))].sort();
+  document.getElementById('filterBranch').innerHTML += branches.map(b => `<option value="${b}">${b}</option>`).join('');
+  document.getElementById('filterModel').innerHTML += models.map(m => `<option value="${m}">${m}</option>`).join('');
+  document.getElementById('filterPower').innerHTML += powers.map(p => `<option value="${p}">${p}</option>`).join('');
+}
+
+function toggleSearch() {
+  const toolbar = document.getElementById('searchToolbar');
+  toolbar.classList.toggle('active');
+  if (toolbar.classList.contains('active')) {
+    document.getElementById('search').focus();
+  } else {
+    document.getElementById('search').value = '';
+    document.getElementById('filterBranch').value = '';
+    document.getElementById('filterModel').value = '';
+    document.getElementById('filterPower').value = '';
+    applyFilter();
+  }
+}
+
+function applyFilter() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const branch = document.getElementById('filterBranch').value;
+  const model = document.getElementById('filterModel').value;
+  const power = document.getElementById('filterPower').value;
+
+  const filtered = devices.filter(d => {
+    if (branch && d.branch !== branch) return false;
+    if (model && d.model !== model) return false;
+    if (power && d.type !== power) return false;
+    if (q) {
+      const hay = `${d.id} ${d.name} ${d.type || ''} ${d.model || ''} ${d.branch || ''} ${d.partition || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  renderDevices(filtered);
+}
+
+function renderDevices(list) {
+  const container = document.getElementById('devices');
+  document.getElementById('visibleCount').textContent = list.length;
+  container.innerHTML = '';
+
+  if (list.length === 0) {
+    container.innerHTML = '<div class="empty">لا توجد أجهزة مطابقة لبحثك 🔍</div>';
+    return;
+  }
+
+  list.forEach((dev, index) => {
+    const card = document.createElement('a');
+    card.className = 'card';
+    card.style.animationDelay = `${Math.min(index * 0.03, 0.4)}s`;
+    card.href = `device.html?id=${dev.id}`;
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="badge">#${dev.id}</span>
+        <span class="branch-tag">${dev.branch || 'غير محدد'}</span>
+      </div>
+      <h3>${dev.name}</h3>
+      <div class="info-grid">
+        <div class="info-pill">⚡ القوة: <span>${dev.type || '-'}</span></div>
+        <div class="info-pill">⚙️ الموديل: <span>${dev.model || '-'}</span></div>
+        <div class="info-pill full-width">🧩 البرتشن: <span>${dev.partition || '-'}</span></div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>

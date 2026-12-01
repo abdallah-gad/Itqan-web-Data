@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة مشرف التكنشن | ETQAN + ROSA</title>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0b3d91;
+  --primary-light: #1e56b8;
+  --secondary: #c2185b;
+  --bg-dark: #090d16;
+  --bg-card: rgba(21, 30, 49, 0.82);
+  --bg-surface: rgba(15, 23, 42, 0.65);
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-glow: rgba(148, 163, 184, 0.16);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.25), transparent 36%),
+    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.22), transparent 36%),
+    linear-gradient(180deg, #090d16 0%, #0f172a 100%);
+  color: var(--text-light);
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* شاشة القفل */
+#pinScreen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(11, 61, 145, 0.28), rgba(9, 13, 22, 0.98) 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.pin-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  padding: 38px 32px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 410px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-glow);
+  border-top: 4px solid var(--secondary);
+  text-align: center;
+  animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.94) translateY(14px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.role-badge {
+  display: inline-block;
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff6b9d;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+}
+
+.pin-box h2 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.pin-box p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.pin-box input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #fff;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 10px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  outline: none;
+}
+
+.pin-box input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(11, 61, 145, 0.28);
+}
+
+.pin-box button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.pin-box button:hover {
+  transform: translateY(-2px);
+}
+
+.pin-error {
+  color: #ff6b9d;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 10px;
+  display: none;
+}
+
+/* المحتوى الرئيسي */
+#mainContent {
+  display: none;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  padding: 16px 26px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+  border: 1px solid var(--border-glow);
+  border-top: 4px solid var(--secondary);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo-img {
+  height: 62px;
+  object-fit: contain;
+}
+
+.header-text h1 {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 900;
+}
+
+.header-text h2 {
+  font-size: 14px;
+  color: #ff6b9d;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.header-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.btn-logout-tech {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 157, 0.35);
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff85b1;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-logout-tech:hover {
+  background: rgba(194, 24, 91, 0.28);
+}
+
+.branch-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--secondary);
+  border-radius: 18px;
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.branch-banner h1 {
+  font-size: 21px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.branch-banner p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.tech-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tech-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--primary-light);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.tech-stat span {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.tech-stat label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  align-items: center;
+  border: 1px solid var(--border-glow);
+}
+
+.search-box {
+  position: relative;
+  flex: 2;
+  min-width: 240px;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 42px 12px 16px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 14.5px;
+  background: var(--bg-surface);
+  color: #fff;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--primary-light);
+}
+
+.toolbar select {
+  padding: 12px 14px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  color: #fff;
+  min-width: 155px;
+  cursor: pointer;
+  outline: none;
+}
+
+.toolbar select option {
+  background: #0f172a;
+  color: #fff;
+}
+
+.devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: all 0.28s ease;
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 157, 0.45);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  background: rgba(194, 24, 91, 0.18);
+  color: #ff6b9d;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+  direction: ltr;
+}
+
+.branch-tag {
+  background: rgba(11, 61, 145, 0.32);
+  color: #7cc4fa;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.card h3 {
+  font-size: 19px;
+  color: #fff;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-glow);
+  font-weight: 900;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.info-pill {
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.info-pill span {
+  color: #f1f5f9;
+  font-weight: 800;
+}
+
+.info-pill.full-width {
+  grid-column: 1 / -1;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px solid var(--border-glow);
+  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+@media (max-width: 992px) {
+  .tech-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  body { padding: 12px; }
+  .main-header { flex-direction: column; text-align: center; padding: 18px; }
+  .logo-area { flex-direction: column; gap: 10px; }
+  .devices { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .tech-stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="pinScreen">
+  <div class="pin-box">
+    <div class="role-badge">TECHNICIANS SUPERVISOR</div>
+    <h2>🔒 لوحة مشرف التكنشن</h2>
+    <p id="branchNameText">جاري التحقق...</p>
+    <input type="password" id="techPin" placeholder="••••" maxlength="6" onkeypress="handlePinEnter(event)">
+    <button onclick="checkTechPin()">دخول للوحة التكنشن</button>
+    <div class="pin-error" id="pinError">❌ الرقم السري غير صحيح!</div>
+  </div>
+</div>
+
+<div id="mainContent">
+  <header class="main-header">
+    <div class="logo-area">
+      <img src="logo.png" alt="ETQAN + ROSA" class="logo-img" onerror="this.style.display='none';">
+      <div class="header-text">
+        <h1>ETQAN + ROSA</h1>
+        <h2>لوحة مشرف التكنشن</h2>
+        <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
+      </div>
+    </div>
+    <div>
+      <button type="button" class="btn-logout-tech" onclick="logoutTechSup()">🔒 خروج</button>
+    </div>
+  </header>
+
+  <div class="branch-banner" id="branchTitle"></div>
+
+  <div class="tech-stats" id="techStats"></div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="ابحث برقم الكود (ID)، الاسم، البرتشن، أو اسم التكنشن..." oninput="applyFilter()">
+    </div>
+    <select id="filterShift" onchange="applyFilter()">
+      <option value="">كل الورديات</option>
+      <option value="morning">🌅 صباحي فقط</option>
+      <option value="evening">🌇 مسائي فقط</option>
+    </select>
+    <select id="filterPartition" onchange="applyFilter()">
+      <option value="">كل البرتشنات</option>
+    </select>
+  </div>
+
+  <div class="devices" id="devices"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const TECH_SUPERVISORS = {
+  "منصورة": { pin: "1111", name: "م / ابراهيم", branch: "المنصورة" },
+  "طنطا": { pin: "2222", name: "م / فاطمة", branch: "طنطا" },
+  "كفر الشيخ": { pin: "3333", name: "م / منه", branch: "كفر الشيخ" },
+  "دمياط": { pin: "4444", name: "م / سيد", branch: "دمياط الجديده" },
+  "العجمي": { pin: "5555", name: "مشرف تكنشن العجمي", branch: "العجمي" },
+  "المحلة": { pin: "6666", name: "م / اميرة", branch: "المحلة" },
+  "شبين": { pin: "7777", name: "مشرف تكنشن شبين الكوم", branch: "شبين الكوم" },
+  "جليم": { pin: "8888", name: "مشرف تكنشن جليم", branch: "جليم" }
+};
+
+const urlParams = new URLSearchParams(window.location.search);
+const techId = urlParams.get('tech');
+let currentTechSup = null;
+let techDevices = [];
+
+if (techId && TECH_SUPERVISORS[techId]) {
+  currentTechSup = TECH_SUPERVISORS[techId];
+  document.getElementById('branchNameText').innerHTML = `
+    <span style="display:block;font-size:17px;color:#fff;font-weight:800;margin-bottom:4px;">${currentTechSup.name}</span>
+    <span style="display:block;font-size:13.5px;color:#ff6b9d;font-weight:700;">فرع: ${currentTechSup.branch} — أدخل الرقم السري</span>
+  `;
+} else {
+  document.getElementById('branchNameText').textContent = '❌ خطأ: رابط غير صالح (?tech=...)';
+  document.getElementById('techPin').disabled = true;
+}
+
+function logoutTechSup() {
+  sessionStorage.removeItem('loggedTech');
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('pinScreen').style.display = 'flex';
+  document.getElementById('techPin').value = '';
+  document.getElementById('pinError').style.display = 'none';
+}
+
+function checkTechPin() {
+  const enteredPin = document.getElementById('techPin').value;
+  const errorText = document.getElementById('pinError');
+  if (currentTechSup && enteredPin === currentTechSup.pin) {
+    document.getElementById('pinScreen').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    sessionStorage.setItem('loggedTech', techId);
+    initPage();
+  } else {
+    errorText.style.display = 'block';
+    document.getElementById('techPin').value = '';
+  }
+}
+
+function handlePinEnter(event) {
+  if (event.key === 'Enter') checkTechPin();
+}
+
+if (techId && TECH_SUPERVISORS[techId] && sessionStorage.getItem('loggedTech') === techId) {
+  currentTechSup = TECH_SUPERVISORS[techId];
+  document.getElementById('pinScreen').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'block';
+  initPage();
+}
+
+function initPage() {
+  const sourceDevices = (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
+  techDevices = sourceDevices.filter(d => d.branch === currentTechSup.branch);
+
+  const partitions = [...new Set(techDevices.map(d => d.partition).filter(Boolean))].sort();
+  document.getElementById('filterPartition').innerHTML =
+    '<option value="">كل البرتشنات</option>' +
+    partitions.map(p => `<option value="${p}">${p}</option>`).join('');
+
+  const morningTechs = new Set(techDevices.map(d => d.morning_tech).filter(Boolean)).size;
+  const eveningTechs = new Set(techDevices.map(d => d.evening_tech).filter(Boolean)).size;
+
+  document.getElementById('branchTitle').innerHTML = `
+    <div>
+      <h1>🏢 فرع ${currentTechSup.branch}</h1>
+      <p>المشرف: ${currentTechSup.name} — متابعة تكنشن الصباح والمساء وتوزيع الأجهزة</p>
+    </div>
+    <div style="font-size:15px; font-weight:900; color:#7cc4fa;">إجمالي الأجهزة: ${techDevices.length}</div>
+  `;
+
+  document.getElementById('techStats').innerHTML = `
+    <div class="tech-stat"><span>${techDevices.length}</span><label>أجهزة الفرع</label></div>
+    <div class="tech-stat"><span>${morningTechs}</span><label>فنيو الوردية الصباحية</label></div>
+    <div class="tech-stat"><span>${eveningTechs}</span><label>فنيو الوردية المسائية</label></div>
+    <div class="tech-stat"><span>${partitions.length}</span><label>البرتشنات بالفرع</label></div>
+  `;
+
+  applyFilter();
+}
+
+function renderDevices(list) {
+  const container = document.getElementById('devices');
+  container.innerHTML = '';
+  if (list.length === 0) {
+    container.innerHTML = '<div class="empty">لا توجد أجهزة مطابقة لبحثك أو الفلترة الحالية 🔍</div>';
+    return;
+  }
+
+  list.forEach((dev, index) => {
+    const card = document.createElement('a');
+    card.className = 'card';
+    card.style.animationDelay = `${Math.min(index * 0.03, 0.35)}s`;
+    card.href = `device.html?id=${dev.id}`;
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="badge">#${dev.id}</span>
+        <span class="branch-tag">${dev.branch || 'غير محدد'}</span>
+      </div>
+      <h3>${dev.name}</h3>
+      <div class="info-grid">
+        <div class="info-pill">⚡ القوة: <span>${dev.type || '-'}</span></div>
+        <div class="info-pill">⚙️ الموديل: <span>${dev.model || '-'}</span></div>
+        <div class="info-pill">🌅 تكنشن صباحي: <span>${dev.morning_tech || '-'}</span></div>
+        <div class="info-pill">🌇 تكنشن مسائي: <span>${dev.evening_tech || '-'}</span></div>
+        <div class="info-pill full-width">🧩 البرتشن: <span>${dev.partition || '-'}</span></div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function applyFilter() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const shift = document.getElementById('filterShift').value;
+  const partition = document.getElementById('filterPartition').value;
+
+  const filtered = techDevices.filter(d => {
+    if (shift === 'morning' && !d.morning_tech) return false;
+    if (shift === 'evening' && !d.evening_tech) return false;
+    if (partition && (d.partition || '') !== partition) return false;
+    if (q) {
+      const hay = `${d.id} ${d.name} ${d.type || ''} ${d.model || ''} ${d.partition || ''} ${d.branch || ''} ${d.morning_tech || ''} ${d.evening_tech || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  renderDevices(filtered);
+}
+</script>
+</body>
+</html>

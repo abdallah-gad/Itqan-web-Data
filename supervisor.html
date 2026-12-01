@@ -5,129 +5,603 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لوحة مشرف الفروع | ETQAN + ROSA</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #0b3d91;
+  --primary-light: #1e56b8;
   --secondary: #c2185b;
-  --bg-dark: #0f172a; 
-  --bg-card: rgba(30, 41, 59, 0.7); 
+  --bg-dark: #090d16;
+  --bg-card: rgba(21, 30, 49, 0.85);
+  --bg-surface: rgba(15, 23, 42, 0.72);
   --text-light: #f8fafc;
   --text-muted: #94a3b8;
-  --border-glow: rgba(255, 255, 255, 0.1);
-  --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --border-glow: rgba(148, 163, 184, 0.18);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
 
-* { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
-body { 
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
   background-color: var(--bg-dark);
-  background-image: radial-gradient(circle at 15% 50%, rgba(11, 61, 145, 0.15), transparent 25%),
-                    radial-gradient(circle at 85% 30%, rgba(194, 24, 91, 0.15), transparent 25%);
-  color: var(--text-light); 
-  padding: 20px; 
-  min-height: 100vh; 
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.25), transparent 36%),
+    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.22), transparent 36%),
+    linear-gradient(180deg, #090d16 0%, #0f172a 100%);
+  color: var(--text-light);
+  padding: 20px;
+  min-height: 100vh;
 }
 
-/* شاشة القفل */
-#pinScreen {
-  position: fixed; inset: 0; background: var(--bg-dark);
-  display: flex; justify-content: center; align-items: center; z-index: 9999;
+/* شاشة اختيار المشرف وإدخال PIN */
+#authScreen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(11, 61, 145, 0.28), rgba(9, 13, 22, 0.98) 72%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
   padding: 20px;
+  overflow-y: auto;
 }
-.pin-box {
-  background: var(--bg-card); backdrop-filter: blur(16px);
-  padding: 40px; border-radius: 24px; width: 100%; max-width: 400px;
-  box-shadow: var(--shadow); border: 1px solid var(--border-glow);
-  border-top: 5px solid var(--secondary); text-align: center;
-  animation: popIn 0.5s ease-out;
+
+.auth-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  padding: 34px 28px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-glow);
+  border-top: 4px solid var(--secondary);
+  text-align: center;
+  animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.pin-box h2 { color: #fff; font-size: 24px; margin-bottom: 10px; }
-.pin-box p { color: var(--text-muted); font-size: 14px; margin-bottom: 25px; }
-.pin-box input {
-  width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--border-glow);
-  background: rgba(15, 23, 42, 0.6); color: #fff; font-size: 20px; text-align: center;
-  letter-spacing: 10px; font-weight: bold; margin-bottom: 15px; font-family: 'Cairo';
+
+@keyframes popIn {
+  from { transform: scale(0.95) translateY(12px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
 }
-.pin-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11,61,145,0.3); }
-.pin-box button {
-  width: 100%; padding: 15px; border: none; border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), #1a237e); color: #fff;
-  font-family: 'Cairo'; font-weight: 700; font-size: 16px; cursor: pointer;
-  transition: .3s; box-shadow: 0 4px 15px rgba(11,61,145,0.4);
+
+.role-badge {
+  display: inline-block;
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff6b9d;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(194, 24, 91, 0.35);
 }
-.pin-box button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(11,61,145,0.6); }
-.pin-error { color: #ff4081; font-size: 14px; font-weight: 700; margin-top: 10px; display: none; }
+
+.auth-box h2 {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.auth-box .sub {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.sup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sup-pick-btn {
+  padding: 13px 11px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sup-pick-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+  background: rgba(11, 61, 145, 0.32);
+}
+
+.sup-pick-btn small {
+  font-size: 11px;
+  color: #7cc4fa;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.sup-pick-btn .dev-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+#pinStep {
+  display: none;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.selected-sup-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 61, 145, 0.32);
+  color: #7cc4fa;
+  border: 1px solid rgba(100, 181, 246, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.selected-sup-branches {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pin-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #fff;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 10px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  outline: none;
+}
+
+.pin-input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(11, 61, 145, 0.28);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-weight: 800;
+  font-size: 15.5px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-back-sup {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glow);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-back-sup:hover {
+  color: #fff;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.pin-error {
+  color: #ff6b9d;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 10px;
+  display: none;
+}
 
 /* المحتوى الرئيسي */
-#mainContent { display: none; max-width: 1400px; margin: auto; }
+#mainContent {
+  display: none;
+  max-width: 1400px;
+  margin: auto;
+}
 
-/* الهيدر */
 .main-header {
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--bg-card); backdrop-filter: blur(16px);
-  padding: 15px 30px; border-radius: 20px;
-  box-shadow: var(--shadow); margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  padding: 16px 26px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
   border: 1px solid var(--border-glow);
   border-top: 4px solid var(--secondary);
 }
-.logo-area { display: flex; align-items: center; gap: 20px; }
-.logo-img { height: 70px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); }
-.header-text h1 { font-size: 24px; color: #fff; font-weight: 900; letter-spacing: 1px;}
-.header-text h2 { font-size: 16px; color: var(--secondary); font-weight: 700; margin-top: 4px;}
-.header-text p { font-size: 12px; color: var(--text-muted); font-weight: 700; letter-spacing: 2px; margin-top: 4px;}
 
-/* عنوان المشرف */
-.supervisor-title {
-  background: var(--bg-card); backdrop-filter: blur(10px);
-  padding: 20px; border-radius: 16px; box-shadow: var(--shadow);
-  margin-bottom: 30px; text-align: center; border: 1px solid var(--border-glow);
-  border-right: 5px solid var(--secondary);
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
-.supervisor-title h1 { color: #fff; font-size: 24px; margin-bottom: 5px;}
-.supervisor-title p { color: var(--text-muted); font-size: 14px; font-weight: 600;}
 
-/* أدوات البحث */
-.toolbar { display: flex; gap: 15px; flex-wrap: wrap; background: var(--bg-card); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 30px; align-items: center; border: 1px solid var(--border-glow); }
-.search-box { position: relative; flex: 1; min-width: 250px; }
-.search-box .search-icon { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 18px;}
-.search-box input { width: 100%; padding: 15px 45px 15px 20px; border: 1px solid var(--border-glow); border-radius: 12px; font-family: 'Cairo'; font-size: 15px; background: rgba(15, 23, 42, 0.6); color: #fff; transition: all 0.3s; }
-.search-box input::placeholder { color: var(--text-muted); }
-.search-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11,61,145,0.3); }
+.logo-img {
+  height: 62px;
+  object-fit: contain;
+}
 
-/* شبكة الأجهزة */
-.devices { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; align-items: stretch; }
-.card { background: var(--bg-card); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; box-shadow: var(--shadow); cursor: pointer; transition: all 0.3s ease; border: 1px solid var(--border-glow); position: relative; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; animation: fadeIn 0.5s ease-out forwards; opacity: 0; height: 100%; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.5); border-color: rgba(255,255,255,0.3); background: rgba(30, 41, 59, 0.9); }
-.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-.badge { background: rgba(194, 24, 91, 0.2); color: #ff4081; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; border: 1px solid rgba(194, 24, 91, 0.3);}
-.branch-tag { background: rgba(11, 61, 145, 0.3); color: #64b5f6; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; border: 1px solid rgba(11, 61, 145, 0.5);}
-.card h3 { font-size: 20px; color: #fff; margin-bottom: 20px; border-bottom: 1px solid var(--border-glow); padding-bottom: 15px; font-weight: 900; min-height: 60px;}
-.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; flex-grow: 1; }
-.info-item { font-size: 14px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 6px;}
-.info-item span { color: #fff; font-weight: 800; }
-.info-item.full-width { grid-column: 1 / -1; }
-.empty { grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-muted); font-size: 18px; font-weight: 700; }
+.header-text h1 {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 900;
+}
 
-/* التجاوب */
+.header-text h2 {
+  font-size: 14px;
+  color: #ff6b9d;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.header-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary-light);
+  color: #fff;
+}
+
+.btn-logout {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 157, 0.35);
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff85b1;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-logout:hover {
+  background: rgba(194, 24, 91, 0.28);
+}
+
+.supervisor-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--secondary);
+  border-radius: 18px;
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.supervisor-banner h1 {
+  font-size: 21px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.supervisor-banner p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.branch-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.branch-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: rgba(11, 61, 145, 0.28);
+  color: #7cc4fa;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.sup-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.sup-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--primary-light);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.sup-stat span {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.sup-stat label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  align-items: center;
+  border: 1px solid var(--border-glow);
+}
+
+.search-box {
+  position: relative;
+  flex: 2;
+  min-width: 240px;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 42px 12px 16px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 14.5px;
+  background: var(--bg-surface);
+  color: #fff;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--primary-light);
+}
+
+.toolbar select {
+  padding: 12px 14px;
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  color: #fff;
+  min-width: 155px;
+  cursor: pointer;
+  outline: none;
+}
+
+.toolbar select option {
+  background: #0f172a;
+  color: #fff;
+}
+
+.devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: all 0.28s ease;
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 157, 0.45);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  background: rgba(194, 24, 91, 0.18);
+  color: #ff6b9d;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+  direction: ltr;
+}
+
+.branch-tag {
+  background: rgba(11, 61, 145, 0.32);
+  color: #7cc4fa;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.card h3 {
+  font-size: 19px;
+  color: #fff;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-glow);
+  font-weight: 900;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.info-pill {
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.info-pill span {
+  color: #f1f5f9;
+  font-weight: 800;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px solid var(--border-glow);
+  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+@media (max-width: 992px) {
+  .sup-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 768px) {
-  .main-header { flex-direction: column; text-align: center; gap: 15px; padding: 20px; }
+  body { padding: 12px; }
+  .main-header { flex-direction: column; text-align: center; padding: 18px; }
   .logo-area { flex-direction: column; gap: 10px; }
   .devices { grid-template-columns: 1fr; }
-  .card { padding: 20px; }
+}
+
+@media (max-width: 600px) {
+  .sup-stats { grid-template-columns: 1fr; }
+  .sup-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
 <body>
 
-<div id="pinScreen">
-  <div class="pin-box">
+<div id="authScreen">
+  <div class="auth-box">
+    <div class="role-badge">BRANCHES SUPERVISOR PORTAL</div>
     <h2>🔒 لوحة مشرف الفروع</h2>
-    <p id="branchNameText">جاري التحقق...</p>
-    <input type="password" id="supervisorPin" placeholder="****" maxlength="6" onkeypress="handlePinEnter(event)">
-    <button onclick="checkSupervisorPin()">دخول</button>
-    <div class="pin-error" id="pinError">❌ الرقم السري غير صحيح!</div>
+    <p class="sub" id="authSubText">اختر المشرف أولاً ثم أدخل الرقم السري الخاص به</p>
+
+    <!-- الخطوة 1: اختيار المشرف -->
+    <div id="supStep">
+      <div class="sup-grid" id="supGrid"></div>
+    </div>
+
+    <!-- الخطوة 2: إدخال الرقم السري للمشرف المختار -->
+    <div id="pinStep">
+      <div class="selected-sup-pill">👤 <span id="selectedSupName"></span></div>
+      <div class="selected-sup-branches" id="selectedSupBranches"></div>
+      <p class="sub" style="margin-bottom:14px;">أدخل الرقم السري الخاص بالمشرف</p>
+      <input type="password" class="pin-input" id="supervisorPin" placeholder="••••" maxlength="6" onkeypress="handlePinEnter(event)">
+      <button type="button" class="btn-primary" onclick="checkSupervisorPin()">دخول للوحة المشرف</button>
+      <button type="button" class="btn-back-sup" onclick="backToSupervisors()">↩ تغيير المشرف</button>
+      <div class="pin-error" id="pinError">❌ الرقم السري غير صحيح!</div>
+    </div>
   </div>
 </div>
 
@@ -141,15 +615,27 @@ body {
         <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
       </div>
     </div>
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" onclick="openSupervisorSelector()">👤 اختيار مشرف آخر</button>
+      <button type="button" class="btn-logout" onclick="logoutSupervisor()">🔒 خروج</button>
+    </div>
   </header>
 
-  <div class="supervisor-title" id="supervisorTitle"></div>
+  <div class="supervisor-banner" id="supervisorTitle"></div>
+
+  <div class="sup-stats" id="supStats"></div>
 
   <div class="toolbar">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="search" placeholder="ابحث برقم الكود (ID)، الاسم، أو الموديل..." oninput="applyFilter()">
+      <input type="text" id="search" placeholder="ابحث برقم الكود (ID)، الاسم، الموديل، البرتشن، الفرع، أو الفني..." oninput="applyFilter()">
     </div>
+    <select id="filterBranch" onchange="applyFilter()">
+      <option value="">كل الفروع المسؤولة</option>
+    </select>
+    <select id="filterPartition" onchange="applyFilter()">
+      <option value="">كل البرتشنات</option>
+    </select>
   </div>
 
   <div class="devices" id="devices"></div>
@@ -157,44 +643,95 @@ body {
 
 <script src="data.js"></script>
 <script>
-// ==========================================
-// 1. إعدادات مشرفي الفروع (كل مشرف وله فرعين و PIN)
-// ==========================================
 const SUPERVISORS = {
-  "sup1": { pin: "1010", name: "م /باسم ", branches: ["المنصورة", "دمياط الجديده"] },
+  "sup1": { pin: "1010", name: "م / باسم", branches: ["المنصورة", "دمياط الجديده"] },
   "sup2": { pin: "2020", name: "م / محمد الاغا", branches: ["طنطا", "كفر الشيخ"] },
   "sup3": { pin: "3030", name: "م / محمد اشرف", branches: ["دمنهور", "شبين الكوم"] },
   "sup4": { pin: "4040", name: "م / علي الحرفه", branches: ["جليم", "العجمي"] },
-  "sup5": { pin: "5050", name: "م / علي محمد", branches: ["المحلة"] }
+  "sup5": { pin: "5050", name: "م / علي محمد", branches: ["المحلة , دمنهور"] }
 };
 
-const urlParams = new URLSearchParams(window.location.search);
-const supId = urlParams.get('sup');
+let selectedSupId = null;
 let currentSupervisor = null;
 let supervisorDevices = [];
 
-// التحقق من وجود مشرف في الرابط
-if (supId && SUPERVISORS[supId]) {
-  currentSupervisor = SUPERVISORS[supId];
-  document.getElementById('branchNameText').textContent = `${currentSupervisor.name} - أدخل الرقم السري`;
-} else {
-  document.getElementById('branchNameText').textContent = '❌ خطأ: رابط غير صالح';
-  document.getElementById('supervisorPin').disabled = true;
+function getSourceDevices() {
+  return (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
 }
 
-// دالة التحقق من الـ PIN
+function renderSupervisorButtons() {
+  const grid = document.getElementById('supGrid');
+  const allDevs = getSourceDevices();
+  grid.innerHTML = '';
+
+  Object.entries(SUPERVISORS).forEach(([id, sup]) => {
+    const count = allDevs.filter(d => sup.branches.includes(d.branch)).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sup-pick-btn';
+    btn.innerHTML = `
+      <span>👤 ${sup.name}</span>
+      <small>${sup.branches.join(' • ')}</small>
+      <span class="dev-count">${count} جهاز</span>
+    `;
+    btn.onclick = () => selectSupervisor(id);
+    grid.appendChild(btn);
+  });
+}
+
+function selectSupervisor(supId) {
+  const sup = SUPERVISORS[supId];
+  if (!sup) return;
+  selectedSupId = supId;
+  currentSupervisor = sup;
+
+  if (sessionStorage.getItem('loggedSup') === supId) {
+    showMainForSupervisor(supId);
+    return;
+  }
+
+  document.getElementById('supStep').style.display = 'none';
+  document.getElementById('pinStep').style.display = 'block';
+  document.getElementById('selectedSupName').textContent = sup.name;
+  document.getElementById('selectedSupBranches').textContent = `الفروع: ${sup.branches.join(' و ')}`;
+  document.getElementById('authSubText').textContent = 'أدخل الكود السري لفتح الفروع المسؤولة';
+  document.getElementById('pinError').style.display = 'none';
+  const pinInput = document.getElementById('supervisorPin');
+  pinInput.value = '';
+  setTimeout(() => pinInput.focus(), 50);
+}
+
+function backToSupervisors() {
+  selectedSupId = null;
+  currentSupervisor = null;
+  document.getElementById('pinStep').style.display = 'none';
+  document.getElementById('supStep').style.display = 'block';
+  document.getElementById('authSubText').textContent = 'اختر المشرف أولاً ثم أدخل الرقم السري الخاص به';
+  document.getElementById('pinError').style.display = 'none';
+}
+
+function openSupervisorSelector() {
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'flex';
+  backToSupervisors();
+  renderSupervisorButtons();
+}
+
+function logoutSupervisor() {
+  sessionStorage.removeItem('loggedSup');
+  openSupervisorSelector();
+}
+
 function checkSupervisorPin() {
-  const enteredPin = document.getElementById('supervisorPin').value;
+  const enteredPin = document.getElementById('supervisorPin').value.trim();
   const errorText = document.getElementById('pinError');
-  
   if (currentSupervisor && enteredPin === currentSupervisor.pin) {
-    document.getElementById('pinScreen').style.display = 'none';
-    document.getElementById('mainContent').style.display = 'block';
-    sessionStorage.setItem('loggedSup', supId);
-    initPage();
+    sessionStorage.setItem('loggedSup', selectedSupId);
+    showMainForSupervisor(selectedSupId);
   } else {
     errorText.style.display = 'block';
     document.getElementById('supervisorPin').value = '';
+    document.getElementById('supervisorPin').focus();
   }
 }
 
@@ -202,55 +739,81 @@ function handlePinEnter(event) {
   if (event.key === 'Enter') checkSupervisorPin();
 }
 
-// التحقق من إنه سجل دخول قبل كده
-if (supId && SUPERVISORS[supId] && sessionStorage.getItem('loggedSup') === supId) {
+function showMainForSupervisor(supId) {
+  selectedSupId = supId;
   currentSupervisor = SUPERVISORS[supId];
-  document.getElementById('pinScreen').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'none';
   document.getElementById('mainContent').style.display = 'block';
   initPage();
 }
 
-// ==========================================
-// 2. تشغيل الصفحة
-// ==========================================
 function initPage() {
-  // فلترة الأجهزة بناءً على الفروع المسموح بها للمشرف
-  supervisorDevices = devices.filter(d => currentSupervisor.branches.includes(d.branch));
-  
-  const branchList = currentSupervisor.branches.join(' و ');
+  const sourceDevices = getSourceDevices();
+  supervisorDevices = sourceDevices.filter(d => currentSupervisor.branches.includes(d.branch));
+
+  const branchChips = currentSupervisor.branches
+    .map(b => `<span class="branch-chip">🏢 ${b}</span>`)
+    .join('');
+
   document.getElementById('supervisorTitle').innerHTML = `
-    <h1>👤 ${currentSupervisor.name}</h1>
-    <p>الفروع المسؤولة: ${branchList} | عدد الأجهزة: ${supervisorDevices.length}</p>
+    <div>
+      <h1>👤 ${currentSupervisor.name}</h1>
+      <p>الفروع المسؤولة عن الإشراف والمتابعة</p>
+      <div class="branch-pills">${branchChips}</div>
+    </div>
+    <div style="font-size:15px; font-weight:900; color:#7cc4fa;">إجمالي الأجهزة: ${supervisorDevices.length}</div>
   `;
 
-  renderDevices(supervisorDevices);
+  const branchSelect = document.getElementById('filterBranch');
+  branchSelect.innerHTML = '<option value="">كل الفروع المسؤولة</option>' +
+    currentSupervisor.branches.map(b => `<option value="${b}">${b}</option>`).join('');
+
+  const partitions = [...new Set(supervisorDevices.map(d => d.partition).filter(Boolean))].sort();
+  document.getElementById('filterPartition').innerHTML =
+    '<option value="">كل البرتشنات</option>' +
+    partitions.map(p => `<option value="${p}">${p}</option>`).join('');
+
+  const uniqueModels = new Set(supervisorDevices.map(d => d.model).filter(Boolean)).size;
+  const staffedCount = supervisorDevices.filter(d => d.morning_tech || d.evening_tech).length;
+
+  document.getElementById('supStats').innerHTML = `
+    <div class="sup-stat"><span>${supervisorDevices.length}</span><label>أجهزة الفروع المسؤولة</label></div>
+    <div class="sup-stat"><span>${currentSupervisor.branches.length}</span><label>الفروع التابعة</label></div>
+    <div class="sup-stat"><span>${uniqueModels}</span><label>الموديلات المتوفرة</label></div>
+    <div class="sup-stat"><span>${staffedCount}</span><label>أجهزة لها فنيون محددون</label></div>
+  `;
+
+  applyFilter();
 }
 
 function renderDevices(list) {
   const container = document.getElementById('devices');
   container.innerHTML = '';
-  
   if (list.length === 0) {
-    container.innerHTML = '<div class="empty">لا توجد أجهزة مطابقة لبحثك 🔍</div>';
+    container.innerHTML = '<div class="empty">لا توجد أجهزة مطابقة لبحثك أو الفلترة الحالية 🔍</div>';
     return;
   }
 
   list.forEach((dev, index) => {
     const card = document.createElement('a');
     card.className = 'card';
-    card.style.animationDelay = `${index * 0.05}s`;
-    card.href = `device.html?id=${dev.id}`; 
-    
+    card.style.animationDelay = `${Math.min(index * 0.03, 0.35)}s`;
+    card.href = `device.html?id=${dev.id}`;
+    const morning = dev.morning_tech || '-';
+    const evening = dev.evening_tech || '-';
     card.innerHTML = `
       <div class="card-head">
-        <span class="badge">ID: ${dev.id}</span>
+        <span class="badge">#${dev.id}</span>
         <span class="branch-tag">${dev.branch || 'غير محدد'}</span>
       </div>
       <h3>${dev.name}</h3>
       <div class="info-grid">
-        <div class="info-item">⚡ <b>القوة:</b> <span>${dev.type}</span></div>
-        <div class="info-item">⚙️ <b>الموديل:</b> <span>${dev.model}</span></div>
-        <div class="info-item full-width">🧩 <b>البرتشن:</b> <span>${dev.partition}</span></div>
+        <div class="info-pill">⚡ القوة: <span>${dev.type || '-'}</span></div>
+        <div class="info-pill">⚙️ الموديل: <span>${dev.model || '-'}</span></div>
+        <div class="info-pill">🧩 البرتشن: <span>${dev.partition || '-'}</span></div>
+        <div class="info-pill">🎨 اللون: <span>${dev.color || '-'}</span></div>
+        <div class="info-pill">🌅 صباحي: <span>${morning}</span></div>
+        <div class="info-pill">🌇 مسائي: <span>${evening}</span></div>
       </div>
     `;
     container.appendChild(card);
@@ -259,18 +822,26 @@ function renderDevices(list) {
 
 function applyFilter() {
   const q = document.getElementById('search').value.trim().toLowerCase();
-  
-  if (!q) {
-    renderDevices(supervisorDevices);
-    return;
-  }
+  const branch = document.getElementById('filterBranch').value;
+  const partition = document.getElementById('filterPartition').value;
 
   const filtered = supervisorDevices.filter(d => {
-    const hay = `${d.id} ${d.name} ${d.type} ${d.model} ${d.partition} ${d.branch}`.toLowerCase();
-    return hay.includes(q);
+    if (branch && d.branch !== branch) return false;
+    if (partition && (d.partition || '') !== partition) return false;
+    if (q) {
+      const hay = `${d.id} ${d.name} ${d.type || ''} ${d.model || ''} ${d.partition || ''} ${d.branch || ''} ${d.color || ''} ${d.morning_tech || ''} ${d.evening_tech || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
   });
-  
   renderDevices(filtered);
+}
+
+renderSupervisorButtons();
+
+const savedSup = sessionStorage.getItem('loggedSup');
+if (savedSup && SUPERVISORS[savedSup]) {
+  showMainForSupervisor(savedSup);
 }
 </script>
 </body>

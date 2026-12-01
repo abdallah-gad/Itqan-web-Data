@@ -5,109 +5,464 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الفروع | ETQAN + ROSA</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #0b3d91;
+  --primary-light: #1e56b8;
   --secondary: #c2185b;
-  --bg-dark: #0f172a; 
-  --bg-card: rgba(30, 41, 59, 0.7); 
+  --bg-dark: #090d16;
+  --bg-card: rgba(21, 30, 49, 0.82);
+  --bg-surface: rgba(15, 23, 42, 0.65);
   --text-light: #f8fafc;
   --text-muted: #94a3b8;
-  --border-glow: rgba(255, 255, 255, 0.1);
-  --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --border-glow: rgba(148, 163, 184, 0.16);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
-* { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
-body { 
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
   background-color: var(--bg-dark);
-  background-image: radial-gradient(circle at 15% 50%, rgba(11, 61, 145, 0.15), transparent 25%),
-                    radial-gradient(circle at 85% 30%, rgba(194, 24, 91, 0.15), transparent 25%);
-  color: var(--text-light); 
-  padding: 20px; 
-  min-height: 100vh; 
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.25), transparent 36%),
+    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.22), transparent 36%),
+    linear-gradient(180deg, #090d16 0%, #0f172a 100%);
+  color: var(--text-light);
+  padding: 20px;
+  min-height: 100vh;
 }
-.container { max-width: 1200px; margin: auto; }
 
-/* الهيدر */
+.container {
+  max-width: 1320px;
+  margin: auto;
+}
+
 .main-header {
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--bg-card); backdrop-filter: blur(16px);
-  padding: 15px 30px; border-radius: 20px;
-  box-shadow: var(--shadow); margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  padding: 16px 26px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
   border: 1px solid var(--border-glow);
   border-top: 4px solid var(--secondary);
 }
-.logo-area { display: flex; align-items: center; gap: 20px; }
-.logo-img { height: 70px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); }
-.header-text h1 { font-size: 24px; color: #fff; font-weight: 900; letter-spacing: 1px;}
-.header-text h2 { font-size: 16px; color: var(--secondary); font-weight: 700; margin-top: 4px;}
-.header-text p { font-size: 12px; color: var(--text-muted); font-weight: 700; letter-spacing: 2px; margin-top: 4px;}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo-img {
+  height: 62px;
+  object-fit: contain;
+}
+
+.header-text h1 {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 900;
+}
+
+.header-text h2 {
+  font-size: 14px;
+  color: #ff6b9d;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.header-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
 
 .btn-back-main {
-  background: rgba(255,255,255,0.1); color: #fff; padding: 10px 20px; border-radius: 30px;
-  text-decoration: none; font-weight: 700; font-size: 14px; border: 1px solid var(--border-glow);
-  transition: .3s; display: flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13.5px;
+  border: 1px solid var(--border-glow);
+  transition: 0.25s;
 }
-.btn-back-main:hover { background: rgba(255,255,255,0.2); }
 
-/* شبكة الفروع */
-.branches-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-  gap: 25px; 
+.btn-back-main:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.summary-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--secondary);
+  border-radius: 18px;
+  padding: 16px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.summary-bar h2 {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.summary-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill-stat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glow);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+
+.controls-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  padding: 14px 18px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+  align-items: center;
+  border: 1px solid var(--border-glow);
+}
+
+.branch-search {
+  flex: 1;
+  min-width: 220px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+.branch-search:focus {
+  border-color: var(--primary-light);
+}
+
+.filter-chip {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glow);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+  background: rgba(194, 24, 91, 0.2);
+  color: #ff6b9d;
+  border-color: rgba(194, 24, 91, 0.45);
+}
+
+.branch-card.first-branch {
+  border-color: rgba(255, 107, 157, 0.55);
+  border-top: 4px solid var(--secondary);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.94), rgba(21, 30, 49, 0.88));
+}
+
+.first-badge {
+  background: rgba(194, 24, 91, 0.22);
+  color: #ff85b1;
+  border: 1px solid rgba(194, 24, 91, 0.45);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.branch-meta {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.branch-meta-box {
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.branch-meta-box strong {
+  display: block;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.card-actions {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-secondary-link {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1px solid var(--border-glow);
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.btn-secondary-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 20px;
 }
 
 .branch-card {
-  background: var(--bg-card); backdrop-filter: blur(10px);
-  border-radius: 20px; padding: 30px 25px;
-  box-shadow: var(--shadow); border: 1px solid var(--border-glow);
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  transition: all 0.3s ease; position: relative; overflow: hidden;
-  animation: fadeIn 0.5s ease-out forwards; opacity: 0;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.28s ease;
+  animation: fadeIn 0.4s ease forwards;
 }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-.branch-card:hover { 
-  transform: translateY(-8px); 
-  box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
-  border-color: rgba(255,255,255,0.3);
+.branch-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 157, 0.45);
+  background: rgba(30, 41, 59, 0.92);
 }
 
 .branch-icon {
-  width: 80px; height: 80px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), #1a237e);
-  display: flex; justify-content: center; align-items: center;
-  font-size: 40px; margin-bottom: 20px;
-  box-shadow: 0 10px 25px rgba(11,61,145,0.4);
-  border: 3px solid var(--border-glow);
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 22px rgba(11, 61, 145, 0.4);
 }
 
-.branch-name { font-size: 22px; color: #fff; font-weight: 900; margin-bottom: 10px; }
+.branch-name {
+  font-size: 20px;
+  color: #fff;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
 
 .branch-count {
-  background: rgba(194, 24, 91, 0.2); color: #ff4081;
-  padding: 8px 20px; border-radius: 12px; font-size: 16px; font-weight: 800;
-  border: 1px solid rgba(194, 24, 91, 0.3); margin-bottom: 20px;
-  display: flex; align-items: center; gap: 8px;
+  background: rgba(194, 24, 91, 0.18);
+  color: #ff6b9d;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+  margin-bottom: 20px;
 }
-.branch-count span { font-size: 24px; color: #fff; }
+
+.branch-count span {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+}
 
 .btn-view {
-  width: 100%; padding: 14px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), #1a237e); color: #fff;
-  text-decoration: none; font-weight: 700; font-size: 15px;
-  transition: .3s; box-shadow: 0 4px 15px rgba(11,61,145,0.4);
-  display: flex; justify-content: center; align-items: center; gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14.5px;
+  transition: 0.25s;
 }
-.btn-view:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(11,61,145,0.6); }
 
-/* التجاوب */
+.btn-view:hover {
+  transform: translateY(-2px);
+}
+
 @media (max-width: 768px) {
-  .main-header { flex-direction: column; text-align: center; gap: 15px; padding: 20px; }
+  body { padding: 12px; }
+  .main-header { flex-direction: column; text-align: center; padding: 18px; }
   .logo-area { flex-direction: column; gap: 10px; }
-  .branches-grid { grid-template-columns: 1fr; }
+  
+.controls-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  padding: 14px 18px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+  align-items: center;
+  border: 1px solid var(--border-glow);
+}
+
+.branch-search {
+  flex: 1;
+  min-width: 220px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+.branch-search:focus {
+  border-color: var(--primary-light);
+}
+
+.filter-chip {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glow);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+  background: rgba(194, 24, 91, 0.2);
+  color: #ff6b9d;
+  border-color: rgba(194, 24, 91, 0.45);
+}
+
+.branch-card.first-branch {
+  border-color: rgba(255, 107, 157, 0.55);
+  border-top: 4px solid var(--secondary);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.94), rgba(21, 30, 49, 0.88));
+}
+
+.first-badge {
+  background: rgba(194, 24, 91, 0.22);
+  color: #ff85b1;
+  border: 1px solid rgba(194, 24, 91, 0.45);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.branch-meta {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.branch-meta-box {
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.branch-meta-box strong {
+  display: block;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.card-actions {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-secondary-link {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1px solid var(--border-glow);
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.btn-secondary-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.branches-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -118,48 +473,103 @@ body {
       <img src="logo.png" alt="ETQAN + ROSA" class="logo-img" onerror="this.style.display='none';">
       <div class="header-text">
         <h1>ETQAN + ROSA</h1>
-        <h2>الفروع</h2>
+        <h2>دليل الفروع</h2>
         <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
       </div>
     </div>
     <a href="index.html" class="btn-back-main">← الرئيسية</a>
   </header>
 
+  <div class="summary-bar" id="summaryBar"></div>
+
+  <div class="controls-bar">
+    <input type="text" id="branchSearch" class="branch-search" placeholder="ابحث باسم الفرع (مثال: المنصورة، المحلة، طنطا)..." oninput="renderBranches()">
+    <button type="button" class="filter-chip active" id="chipAll" onclick="setBranchMode('all')">كل الفروع</button>
+    <button type="button" class="filter-chip" id="chipFirst" onclick="setBranchMode('first')">⭐ الفرع الأول (المنصورة)</button>
+    <button type="button" class="filter-chip" id="chipLargest" onclick="setBranchMode('largest')">📊 الأعلى أجهزة</button>
+  </div>
+
   <div class="branches-grid" id="branchesGrid"></div>
 </div>
 
 <script src="data.js"></script>
 <script>
+let branchMode = 'all';
+
+function setBranchMode(mode) {
+  branchMode = mode;
+  document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
+  if (mode === 'all') document.getElementById('chipAll').classList.add('active');
+  if (mode === 'first') document.getElementById('chipFirst').classList.add('active');
+  if (mode === 'largest') document.getElementById('chipLargest').classList.add('active');
+  renderBranches();
+}
+
 function renderBranches() {
   const grid = document.getElementById('branchesGrid');
+  const query = (document.getElementById('branchSearch')?.value || '').trim().toLowerCase();
   grid.innerHTML = '';
 
-  // تجميع الأجهزة حسب الفرع
+  const sourceDevices = (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
   const branchMap = {};
-  devices.forEach(dev => {
+  sourceDevices.forEach(dev => {
     const b = dev.branch ? dev.branch : 'غير محدد';
     if (!branchMap[b]) branchMap[b] = [];
     branchMap[b].push(dev);
   });
 
-  // تحويل الخريطة لمصفوفة وترتيبها أبجدياً
-  const branches = Object.keys(branchMap).sort();
+  const allBranches = Object.keys(branchMap);
+  const firstBranchName = allBranches.includes('المنصورة') ? 'المنصورة' : (allBranches.sort()[0] || '');
+
+  let branches = allBranches.filter(name => !query || name.toLowerCase().includes(query));
+
+  if (branchMode === 'first' && firstBranchName) {
+    branches = branches.filter(name => name === firstBranchName);
+  } else if (branchMode === 'largest') {
+    branches.sort((a, b) => branchMap[b].length - branchMap[a].length);
+  } else {
+    branches.sort((a, b) => {
+      if (a === firstBranchName) return -1;
+      if (b === firstBranchName) return 1;
+      return a.localeCompare(b, 'ar');
+    });
+  }
+
+  document.getElementById('summaryBar').innerHTML = `
+    <h2>الفرع الأول: <span style="color:#ff85b1;">${firstBranchName || 'غير متوفر'}</span> — اختر فرعاً لاستعراض أجهزته</h2>
+    <div class="summary-badges">
+      <div class="pill-stat">🏢 عدد الفروع: ${allBranches.length}</div>
+      <div class="pill-stat">🖥️ إجمالي الأجهزة: ${sourceDevices.length}</div>
+    </div>
+  `;
+
+  if (branches.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;font-weight:800;">لا توجد فروع مطابقة للبحث 🔍</div>';
+    return;
+  }
 
   branches.forEach((branchName, index) => {
-    const count = branchMap[branchName].length;
-    const card = document.createElement('div');
-    card.className = 'branch-card';
-    card.style.animationDelay = `${index * 0.1}s`;
+    const items = branchMap[branchName];
+    const count = items.length;
+    const isFirst = branchName === firstBranchName;
+    const partitionsCount = new Set(items.map(d => d.partition).filter(Boolean)).size;
+    const assignedTechs = items.filter(d => d.morning_tech || d.evening_tech).length;
 
+    const card = document.createElement('div');
+    card.className = `branch-card ${isFirst ? 'first-branch' : ''}`;
+    card.style.animationDelay = `${Math.min(index * 0.05, 0.35)}s`;
     card.innerHTML = `
-      <div class="branch-icon">🏢</div>
+      ${isFirst ? '<div class="first-badge">⭐ الفرع الأول</div>' : ''}
+      <div class="branch-icon">${isFirst ? '🏆' : '🏢'}</div>
       <div class="branch-name">${branchName}</div>
-      <div class="branch-count">
-        <span>${count}</span> جهاز
+      <div class="branch-count"><span>${count}</span> جهاز مسجل</div>
+      <div class="branch-meta">
+        <div class="branch-meta-box"><span>البرتشنات</span><strong>${partitionsCount}</strong></div>
+        <div class="branch-meta-box"><span>فنيون محددون</span><strong>${assignedTechs}/${count}</strong></div>
       </div>
-      <a href="branch-devices.html?branch=${encodeURIComponent(branchName)}" class="btn-view">
-        عرض الأجهزة ←
-      </a>
+      <div class="card-actions">
+        <a href="branch_devices_updated.html?branch=${encodeURIComponent(branchName)}" class="btn-view">استعراض الأجهزة ←</a>
+      </div>
     `;
     grid.appendChild(card);
   });
