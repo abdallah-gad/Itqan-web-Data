@@ -12,12 +12,12 @@
   --primary-light: #1e56b8;
   --secondary: #c2185b;
   --bg-dark: #090d16;
-  --bg-card: rgba(21, 30, 49, 0.82);
-  --bg-surface: rgba(15, 23, 42, 0.65);
+  --bg-card: rgba(21, 30, 49, 0.85);
+  --bg-surface: rgba(15, 23, 42, 0.72);
   --text-light: #f8fafc;
   --text-muted: #94a3b8;
-  --border-glow: rgba(148, 163, 184, 0.16);
-  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --border-glow: rgba(148, 163, 184, 0.18);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
 
 * {
@@ -38,34 +38,35 @@ body {
   min-height: 100vh;
 }
 
-/* شاشة القفل */
-#pinScreen {
+/* شاشة اختيار مشرف التكنشن وإدخال PIN */
+#authScreen {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 50% 35%, rgba(11, 61, 145, 0.28), rgba(9, 13, 22, 0.98) 70%);
+  background: radial-gradient(circle at 50% 35%, rgba(11, 61, 145, 0.28), rgba(9, 13, 22, 0.98) 72%);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
   padding: 20px;
+  overflow-y: auto;
 }
 
-.pin-box {
+.auth-box {
   background: var(--bg-card);
   backdrop-filter: blur(18px);
-  padding: 38px 32px;
+  padding: 34px 28px;
   border-radius: 24px;
   width: 100%;
-  max-width: 410px;
+  max-width: 600px;
   box-shadow: var(--shadow);
   border: 1px solid var(--border-glow);
   border-top: 4px solid var(--secondary);
   text-align: center;
-  animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes popIn {
-  from { transform: scale(0.94) translateY(14px); opacity: 0; }
+  from { transform: scale(0.95) translateY(12px); opacity: 0; }
   to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
@@ -77,24 +78,95 @@ body {
   font-weight: 800;
   padding: 4px 12px;
   border-radius: 999px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   border: 1px solid rgba(194, 24, 91, 0.35);
 }
 
-.pin-box h2 {
+.auth-box h2 {
   color: #fff;
-  font-size: 24px;
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.auth-box .sub {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.tech-pick-btn {
+  padding: 13px 11px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #f8fafc;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.tech-pick-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+  background: rgba(11, 61, 145, 0.32);
+}
+
+.tech-pick-btn small {
+  font-size: 11px;
+  color: #7cc4fa;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.tech-pick-btn .dev-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+#pinStep {
+  display: none;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.selected-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 61, 145, 0.32);
+  color: #7cc4fa;
+  border: 1px solid rgba(100, 181, 246, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
   font-weight: 900;
   margin-bottom: 8px;
 }
 
-.pin-box p {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-bottom: 22px;
+.selected-tech-branch {
+  font-size: 13px;
+  color: #ff6b9d;
+  font-weight: 800;
+  margin-bottom: 14px;
 }
 
-.pin-box input {
+.pin-input {
   width: 100%;
   padding: 14px 16px;
   border-radius: 14px;
@@ -109,26 +181,45 @@ body {
   outline: none;
 }
 
-.pin-box input:focus {
+.pin-input:focus {
   border-color: var(--primary-light);
   box-shadow: 0 0 0 4px rgba(11, 61, 145, 0.28);
 }
 
-.pin-box button {
+.btn-primary {
   width: 100%;
-  padding: 14px;
+  padding: 13px 16px;
   border: none;
   border-radius: 14px;
   background: linear-gradient(135deg, var(--primary), var(--primary-light));
   color: #fff;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 15.5px;
   cursor: pointer;
   transition: 0.25s;
 }
 
-.pin-box button:hover {
+.btn-primary:hover {
   transform: translateY(-2px);
+}
+
+.btn-back-tech {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glow);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-back-tech:hover {
+  color: #fff;
+  border-color: rgba(148, 163, 184, 0.4);
 }
 
 .pin-error {
@@ -193,7 +284,31 @@ body {
   margin-top: 2px;
 }
 
-.btn-logout-tech {
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-surface);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary-light);
+  color: #fff;
+}
+
+.btn-logout {
   padding: 9px 15px;
   border-radius: 999px;
   border: 1px solid rgba(255, 107, 157, 0.35);
@@ -205,7 +320,7 @@ body {
   transition: 0.2s;
 }
 
-.btn-logout-tech:hover {
+.btn-logout:hover {
   background: rgba(194, 24, 91, 0.28);
 }
 
@@ -447,19 +562,33 @@ body {
 
 @media (max-width: 600px) {
   .tech-stats { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
 <body>
 
-<div id="pinScreen">
-  <div class="pin-box">
-    <div class="role-badge">TECHNICIANS SUPERVISOR</div>
+<div id="authScreen">
+  <div class="auth-box">
+    <div class="role-badge">TECHNICIANS SUPERVISOR PORTAL</div>
     <h2>🔒 لوحة مشرف التكنشن</h2>
-    <p id="branchNameText">جاري التحقق...</p>
-    <input type="password" id="techPin" placeholder="••••" maxlength="6" onkeypress="handlePinEnter(event)">
-    <button onclick="checkTechPin()">دخول للوحة التكنشن</button>
-    <div class="pin-error" id="pinError">❌ الرقم السري غير صحيح!</div>
+    <p class="sub" id="authSubText">اختر المشرف أو الفرع أولاً ثم أدخل الرقم السري الخاص به</p>
+
+    <!-- الخطوة 1: اختيار مشرف التكنشن -->
+    <div id="techStep">
+      <div class="tech-grid" id="techGrid"></div>
+    </div>
+
+    <!-- الخطوة 2: إدخال الرقم السري للمشرف المختار -->
+    <div id="pinStep">
+      <div class="selected-tech-pill">🛠️ <span id="selectedTechName"></span></div>
+      <div class="selected-tech-branch" id="selectedTechBranch"></div>
+      <p class="sub" style="margin-bottom:14px;">أدخل الرقم السري الخاص بمشرف التكنشن</p>
+      <input type="password" class="pin-input" id="techPin" placeholder="••••" maxlength="6" onkeypress="handlePinEnter(event)">
+      <button type="button" class="btn-primary" onclick="checkTechPin()">دخول للوحة التكنشن</button>
+      <button type="button" class="btn-back-tech" onclick="backToTechSupervisors()">↩ تغيير المشرف / الفرع</button>
+      <div class="pin-error" id="pinError">❌ الرقم السري غير صحيح!</div>
+    </div>
   </div>
 </div>
 
@@ -473,8 +602,9 @@ body {
         <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
       </div>
     </div>
-    <div>
-      <button type="button" class="btn-logout-tech" onclick="logoutTechSup()">🔒 خروج</button>
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" onclick="openTechSelector()">🛠️ اختيار مشرف آخر</button>
+      <button type="button" class="btn-logout" onclick="logoutTechSup()">🔒 خروج</button>
     </div>
   </header>
 
@@ -513,41 +643,87 @@ const TECH_SUPERVISORS = {
   "جليم": { pin: "8888", name: "مشرف تكنشن جليم", branch: "جليم" }
 };
 
-const urlParams = new URLSearchParams(window.location.search);
-const techId = urlParams.get('tech');
+let selectedTechKey = null;
 let currentTechSup = null;
 let techDevices = [];
 
-if (techId && TECH_SUPERVISORS[techId]) {
-  currentTechSup = TECH_SUPERVISORS[techId];
-  document.getElementById('branchNameText').innerHTML = `
-    <span style="display:block;font-size:17px;color:#fff;font-weight:800;margin-bottom:4px;">${currentTechSup.name}</span>
-    <span style="display:block;font-size:13.5px;color:#ff6b9d;font-weight:700;">فرع: ${currentTechSup.branch} — أدخل الرقم السري</span>
-  `;
-} else {
-  document.getElementById('branchNameText').textContent = '❌ خطأ: رابط غير صالح (?tech=...)';
-  document.getElementById('techPin').disabled = true;
+function getSourceDevices() {
+  return (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
+}
+
+function renderTechSupervisorButtons() {
+  const grid = document.getElementById('techGrid');
+  const allDevs = getSourceDevices();
+  grid.innerHTML = '';
+
+  Object.entries(TECH_SUPERVISORS).forEach(([key, sup]) => {
+    const count = allDevs.filter(d => d.branch === sup.branch).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tech-pick-btn';
+    btn.innerHTML = `
+      <span>🏢 ${sup.branch}</span>
+      <small>${sup.name}</small>
+      <span class="dev-count">${count} جهاز</span>
+    `;
+    btn.onclick = () => selectTechSupervisor(key);
+    grid.appendChild(btn);
+  });
+}
+
+function selectTechSupervisor(key) {
+  const sup = TECH_SUPERVISORS[key];
+  if (!sup) return;
+  selectedTechKey = key;
+  currentTechSup = sup;
+
+  if (sessionStorage.getItem('loggedTech') === key) {
+    showMainForTechSup(key);
+    return;
+  }
+
+  document.getElementById('techStep').style.display = 'none';
+  document.getElementById('pinStep').style.display = 'block';
+  document.getElementById('selectedTechName').textContent = sup.name;
+  document.getElementById('selectedTechBranch').textContent = `فرع: ${sup.branch}`;
+  document.getElementById('authSubText').textContent = 'أدخل الرقم السري الخاص بالفرع والمشرف';
+  document.getElementById('pinError').style.display = 'none';
+  const pinInput = document.getElementById('techPin');
+  pinInput.value = '';
+  setTimeout(() => pinInput.focus(), 50);
+}
+
+function backToTechSupervisors() {
+  selectedTechKey = null;
+  currentTechSup = null;
+  document.getElementById('pinStep').style.display = 'none';
+  document.getElementById('techStep').style.display = 'block';
+  document.getElementById('authSubText').textContent = 'اختر المشرف أو الفرع أولاً ثم أدخل الرقم السري الخاص به';
+  document.getElementById('pinError').style.display = 'none';
+}
+
+function openTechSelector() {
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'flex';
+  backToTechSupervisors();
+  renderTechSupervisorButtons();
 }
 
 function logoutTechSup() {
   sessionStorage.removeItem('loggedTech');
-  document.getElementById('mainContent').style.display = 'none';
-  document.getElementById('pinScreen').style.display = 'flex';
-  document.getElementById('techPin').value = '';
-  document.getElementById('pinError').style.display = 'none';
+  openTechSelector();
 }
 
 function checkTechPin() {
-  const enteredPin = document.getElementById('techPin').value;
+  const enteredPin = document.getElementById('techPin').value.trim();
   const errorText = document.getElementById('pinError');
   if (currentTechSup && enteredPin === currentTechSup.pin) {
-    document.getElementById('pinScreen').style.display = 'none';
-    document.getElementById('mainContent').style.display = 'block';
-    sessionStorage.setItem('loggedTech', techId);
-    initPage();
+    sessionStorage.setItem('loggedTech', selectedTechKey);
+    showMainForTechSup(selectedTechKey);
   } else {
     errorText.style.display = 'block';
     document.getElementById('techPin').value = '';
+    document.getElementById('techPin').focus();
   }
 }
 
@@ -555,15 +731,16 @@ function handlePinEnter(event) {
   if (event.key === 'Enter') checkTechPin();
 }
 
-if (techId && TECH_SUPERVISORS[techId] && sessionStorage.getItem('loggedTech') === techId) {
-  currentTechSup = TECH_SUPERVISORS[techId];
-  document.getElementById('pinScreen').style.display = 'none';
+function showMainForTechSup(key) {
+  selectedTechKey = key;
+  currentTechSup = TECH_SUPERVISORS[key];
+  document.getElementById('authScreen').style.display = 'none';
   document.getElementById('mainContent').style.display = 'block';
   initPage();
 }
 
 function initPage() {
-  const sourceDevices = (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
+  const sourceDevices = getSourceDevices();
   techDevices = sourceDevices.filter(d => d.branch === currentTechSup.branch);
 
   const partitions = [...new Set(techDevices.map(d => d.partition).filter(Boolean))].sort();
@@ -639,6 +816,13 @@ function applyFilter() {
     return true;
   });
   renderDevices(filtered);
+}
+
+renderTechSupervisorButtons();
+
+const savedTech = sessionStorage.getItem('loggedTech');
+if (savedTech && TECH_SUPERVISORS[savedTech]) {
+  showMainForTechSup(savedTech);
 }
 </script>
 </body>
