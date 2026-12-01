@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ETQAN + ROSA | نظام توزيع الأجهزة</title>
+<title>البوابة الرئيسية | ETQAN + ROSA</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -11,14 +11,13 @@
   --primary: #0b3d91;
   --primary-light: #1e56b8;
   --secondary: #c2185b;
-  --secondary-light: #e91e63;
   --bg-dark: #090d16;
-  --bg-card: rgba(21, 30, 49, 0.84);
+  --bg-card: rgba(21, 30, 49, 0.85);
   --bg-surface: rgba(15, 23, 42, 0.72);
   --text-light: #f8fafc;
   --text-muted: #94a3b8;
-  --border-glow: rgba(148, 163, 184, 0.16);
-  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --border-glow: rgba(148, 163, 184, 0.18);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
 
 * {
@@ -31,135 +30,30 @@
 body {
   background-color: var(--bg-dark);
   background-image:
-    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.28), transparent 36%),
-    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.24), transparent 36%),
+    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.25), transparent 36%),
+    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.22), transparent 36%),
     linear-gradient(180deg, #090d16 0%, #0f172a 100%);
   color: var(--text-light);
-  padding: 20px;
+  padding: 24px 20px;
   min-height: 100vh;
 }
 
 .container {
-  max-width: 1400px;
-  margin: auto;
-  display: none;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
-/* شاشة القفل */
-#loginScreen {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at 50% 35%, rgba(11, 61, 145, 0.3), rgba(9, 13, 22, 0.98) 70%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  padding: 20px;
-}
-
-.login-box {
-  background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  padding: 38px 32px;
-  border-radius: 24px;
-  width: 100%;
-  max-width: 410px;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border-glow);
-  border-top: 4px solid var(--secondary);
-  text-align: center;
-  animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes popIn {
-  from { transform: scale(0.94) translateY(14px); opacity: 0; }
-  to { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-.login-badge {
-  display: inline-block;
-  background: rgba(194, 24, 91, 0.16);
-  color: #ff6b9d;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(194, 24, 91, 0.35);
-}
-
-.login-box h2 {
-  color: #fff;
-  font-size: 24px;
-  font-weight: 900;
-  margin-bottom: 8px;
-}
-
-.login-box p {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-bottom: 22px;
-}
-
-.login-box input {
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid var(--border-glow);
-  background: var(--bg-surface);
-  color: #fff;
-  font-size: 20px;
-  text-align: center;
-  letter-spacing: 10px;
-  font-weight: 800;
-  margin-bottom: 14px;
-  outline: none;
-  transition: 0.25s;
-}
-
-.login-box input:focus {
-  border-color: var(--primary-light);
-  box-shadow: 0 0 0 4px rgba(11, 61, 145, 0.28);
-}
-
-.login-box button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: #fff;
-  font-weight: 800;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.25s;
-  box-shadow: 0 8px 20px rgba(11, 61, 145, 0.35);
-}
-
-.login-box button:hover {
-  transform: translateY(-2px);
-}
-
-.login-error {
-  color: #ff6b9d;
-  font-size: 13.5px;
-  font-weight: 700;
-  margin-top: 10px;
-  display: none;
-}
-
-/* الهيدر الموحد */
-.main-header {
+.hub-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   background: var(--bg-card);
   backdrop-filter: blur(16px);
-  padding: 16px 26px;
+  padding: 18px 26px;
   border-radius: 22px;
   box-shadow: var(--shadow);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   border: 1px solid var(--border-glow);
   border-top: 4px solid var(--secondary);
 }
@@ -179,7 +73,6 @@ body {
   font-size: 22px;
   color: #fff;
   font-weight: 900;
-  letter-spacing: 0.8px;
 }
 
 .header-text h2 {
@@ -199,702 +92,298 @@ body {
 
 .header-actions {
   display: flex;
-  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.date-badge {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 13px;
-  border: 1px solid var(--border-glow);
-}
-
-.btn-nav {
-  background: rgba(11, 61, 145, 0.35);
-  color: #fff;
-  padding: 9px 18px;
-  border-radius: 999px;
+.btn-admin-top {
   text-decoration: none;
-  font-weight: 800;
-  font-size: 13.5px;
-  border: 1px solid rgba(100, 181, 246, 0.35);
-  transition: 0.25s;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-nav:hover {
-  background: rgba(11, 61, 145, 0.6);
-  transform: translateY(-1px);
-}
-
-/* إحصائيات تفاعلية */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-.stat {
-  background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  padding: 20px;
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  border: 1px solid var(--border-glow);
-  border-right: 4px solid var(--primary-light);
-  transition: all 0.25s ease;
-  cursor: pointer;
-  user-select: none;
-}
-
-.stat:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 107, 157, 0.5);
-  border-right-color: var(--secondary);
-}
-
-.stat.active-filter {
-  border-color: #ff6b9d;
-  border-right-color: #ff6b9d;
-  background: rgba(30, 41, 59, 0.96);
-  box-shadow: 0 14px 32px rgba(194, 24, 91, 0.22);
-}
-
-.stat-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(11, 61, 145, 0.24);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  flex-shrink: 0;
-}
-
-.stat-info span {
-  display: block;
-  font-size: 26px;
-  font-weight: 900;
-  color: #fff;
-  line-height: 1.1;
-}
-
-.stat-info label {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-top: 4px;
-  display: block;
-  font-weight: 700;
-}
-
-/* شريط الحالة السريع */
-.health-strip {
-  background: var(--bg-card);
-  border: 1px solid var(--border-glow);
-  border-radius: 16px;
-  padding: 12px 18px;
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 800;
-  color: #cbd5e1;
-}
-
-.health-items {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.health-chip {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-glow);
-  padding: 5px 12px;
+  padding: 10px 18px;
   border-radius: 999px;
-  cursor: pointer;
+  background: rgba(194, 24, 91, 0.18);
+  color: #ff85b1;
+  border: 1px solid rgba(194, 24, 91, 0.4);
+  font-size: 13px;
+  font-weight: 800;
   transition: 0.2s;
 }
 
-.health-chip:hover {
-  border-color: #7cc4fa;
+.btn-admin-top:hover {
+  background: rgba(194, 24, 91, 0.3);
   color: #fff;
 }
 
-.health-chip.warn {
-  border-color: rgba(251, 191, 36, 0.45);
-  color: #fcd34d;
+.hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--primary-light);
+  border-radius: 20px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-/* شريط البحث والفلترة */
-.toolbar {
-  display: none;
+.hero-card h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.hero-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.overview-stats {
+  display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  padding: 16px 20px;
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  margin-bottom: 22px;
-  align-items: center;
-  border: 1px solid var(--border-glow);
 }
 
-.toolbar.active {
-  display: flex;
-}
-
-.search-box {
-  position: relative;
-  flex: 2;
-  min-width: 240px;
-}
-
-.search-box .search-icon {
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  font-size: 16px;
-}
-
-.search-box input {
-  width: 100%;
-  padding: 12px 42px 12px 16px;
-  border: 1px solid var(--border-glow);
-  border-radius: 12px;
-  font-size: 14.5px;
+.mini-stat {
   background: var(--bg-surface);
-  color: #fff;
-  outline: none;
-  transition: 0.25s;
-}
-
-.search-box input::placeholder {
-  color: var(--text-muted);
-}
-
-.search-box input:focus {
-  border-color: var(--primary-light);
-  box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.25);
-}
-
-.toolbar select {
-  padding: 12px 14px;
   border: 1px solid var(--border-glow);
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  background: var(--bg-surface);
-  color: #fff;
-  min-width: 140px;
-  cursor: pointer;
-  outline: none;
+  border-radius: 14px;
+  padding: 10px 16px;
+  text-align: center;
+  min-width: 110px;
 }
 
-.toolbar select option {
-  background: #0f172a;
-  color: #fff;
+.mini-stat strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  color: #7cc4fa;
+  line-height: 1.2;
 }
 
-.btn-action {
-  padding: 12px 16px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: #fff;
-  cursor: pointer;
-  font-weight: 800;
-  font-size: 13.5px;
-  transition: 0.25s;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-action:hover {
-  transform: translateY(-2px);
-}
-
-.btn-reset {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  border: 1px solid var(--border-glow);
-}
-
-.btn-reset:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-/* شريط نتيجة العرض */
-.results-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
-  padding: 0 4px;
+.mini-stat span {
+  font-size: 11.5px;
   color: var(--text-muted);
-  font-size: 13.5px;
   font-weight: 700;
 }
 
-.results-bar strong {
-  color: #fff;
-}
-
-.active-tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.filter-pill {
-  background: rgba(194, 24, 91, 0.18);
-  color: #ff6b9d;
-  border: 1px solid rgba(194, 24, 91, 0.35);
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-/* شبكة الأجهزة */
-.devices {
+.portals-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
-.card {
+.portal-card {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  border-radius: 20px;
+  border: 1px solid var(--border-glow);
+  border-radius: 22px;
   padding: 22px;
   box-shadow: var(--shadow);
-  transition: all 0.28s ease;
-  border: 1px solid var(--border-glow);
   display: flex;
   flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  animation: fadeIn 0.35s ease forwards;
+  justify-content: space-between;
+  gap: 18px;
+  transition: all 0.25s ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.card:hover {
+.portal-card:hover {
   transform: translateY(-6px);
   border-color: rgba(255, 107, 157, 0.45);
-  background: rgba(30, 41, 59, 0.94);
+  background: rgba(30, 41, 59, 0.92);
 }
 
-.card-head {
+.portal-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 10px;
 }
 
-.badge {
-  background: rgba(194, 24, 91, 0.18);
-  color: #ff6b9d;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 900;
-  border: 1px solid rgba(194, 24, 91, 0.35);
-  direction: ltr;
-}
-
-.branch-tag {
+.portal-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
   background: rgba(11, 61, 145, 0.32);
-  color: #7cc4fa;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 800;
   border: 1px solid rgba(100, 181, 246, 0.3);
 }
 
-.branch-tag.unassigned {
-  background: rgba(245, 158, 11, 0.16);
-  color: #fcd34d;
-  border-color: rgba(245, 158, 11, 0.35);
+.portal-tag {
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff6b9d;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
-.card h3 {
+.portal-card h3 {
   font-size: 19px;
-  color: #fff;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-glow);
   font-weight: 900;
+  color: #fff;
+  margin-bottom: 8px;
 }
 
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.info-pill {
-  background: var(--bg-surface);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 12px;
-  padding: 9px 12px;
+.portal-card p {
   font-size: 13px;
   color: var(--text-muted);
   font-weight: 700;
+  line-height: 1.65;
 }
 
-.info-pill span {
-  color: #f1f5f9;
+.portal-meta {
+  font-size: 12px;
+  color: #7cc4fa;
   font-weight: 800;
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
 }
 
-.info-pill.full-width {
-  grid-column: 1 / -1;
-}
-
-.empty {
-  grid-column: 1 / -1;
+.portal-link {
+  display: block;
   text-align: center;
-  padding: 56px 20px;
-  background: var(--bg-card);
-  border-radius: 20px;
-  border: 1px solid var(--border-glow);
-  color: var(--text-muted);
-  font-size: 17px;
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
   font-weight: 800;
+  font-size: 14.5px;
+  transition: 0.22s;
 }
 
-@media (max-width: 992px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
+.portal-link:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1120px) {
+  .portals-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
-  body { padding: 12px; }
-  .main-header { flex-direction: column; text-align: center; padding: 18px; }
+  .hub-header { flex-direction: column; text-align: center; }
   .logo-area { flex-direction: column; gap: 10px; }
-  .stats { grid-template-columns: 1fr; }
-  .devices { grid-template-columns: 1fr; }
-}
-
-@media print {
-  body { background: #fff; color: #000; padding: 0; }
-  .main-header, .toolbar, .stats, .health-strip, .btn-action, #loginScreen, .results-bar { display: none !important; }
-  .container { display: block !important; max-width: 100%; }
-  .devices { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; background: #fff; color: #000; }
-  .card h3, .info-pill span { color: #000; }
+  .portals-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
-<div id="loginScreen">
-  <div class="login-box">
-    <div class="login-badge">ETQAN + ROSA SYSTEM</div>
-    <h2>🔒 دخول النظام</h2>
-    <p>أدخل الرقم السري للوصول إلى لوحة الأجهزة</p>
-    <input type="password" id="adminPin" placeholder="••••" maxlength="6" onkeypress="handleLoginEnter(event)">
-    <button onclick="checkLogin()">دخول للنظام</button>
-    <div class="login-error" id="loginError">❌ الرقم السري غير صحيح!</div>
-  </div>
-</div>
-
-<div class="container" id="mainContent">
-  <header class="main-header">
+<div class="container">
+  <header class="hub-header">
     <div class="logo-area">
       <img src="logo.png" alt="ETQAN + ROSA" class="logo-img" onerror="this.style.display='none';">
       <div class="header-text">
         <h1>ETQAN + ROSA</h1>
-        <h2>نظام توزيع الأجهزة</h2>
+        <h2>البوابة الرئيسية لمتابعة الأجهزة والصيانة</h2>
         <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
       </div>
     </div>
     <div class="header-actions">
-      <div class="date-badge" id="currentDate"></div>
-      <a href="branches.html" class="btn-nav">🏢 الفروع</a>
+      <a href="admin_devices_portal.html" class="btn-admin-top">👑 دخول الأدمن</a>
     </div>
   </header>
 
-  <div class="stats" id="stats"></div>
-
-  <div class="health-strip" id="healthStrip"></div>
-
-  <div class="toolbar" id="searchToolbar">
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="search" placeholder="ابحث برقم الكود (ID)، الاسم، الموديل، أو الفرع..." oninput="applyFilter()">
+  <section class="hero-card">
+    <div>
+      <h2>👋 أهلاً بك في منظومة المتابعة</h2>
+      <p>اختر لوحة الدخول المناسبة لدورك للانتقال إلى شاشة الاختيار والرقم السري</p>
     </div>
-    <select id="filterBranch" onchange="applyFilter()"><option value="">كل الفروع</option></select>
-    <select id="filterModel" onchange="applyFilter()"><option value="">كل الموديلات</option></select>
-    <select id="filterPower" onchange="applyFilter()"><option value="">كل القوى</option></select>
-    <button class="btn-action btn-reset" onclick="resetFilters()">↺ إعادة ضبط</button>
-    <button class="btn-action" onclick="exportCSV()">📥 تصدير CSV</button>
-    <button class="btn-action" onclick="window.print()">🖨️ طباعة</button>
-  </div>
+    <div class="overview-stats">
+      <div class="mini-stat">
+        <strong id="totalDevicesCount">-</strong>
+        <span>إجمالي الأجهزة</span>
+      </div>
+      <div class="mini-stat">
+        <strong id="totalBranchesCount">-</strong>
+        <span>عدد الفروع</span>
+      </div>
+    </div>
+  </section>
 
-  <div class="results-bar">
-    <div>الأجهزة المعروضة: <strong id="visibleCount">0</strong> من <strong id="totalCount">0</strong></div>
-    <div class="active-tags" id="activeTags"></div>
-  </div>
+  <main class="portals-grid">
+    <!-- دخول الأدمن ونظام توزيع الأجهزة -->
+    <article class="portal-card">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon">👑</div>
+          <span class="portal-tag">ADMIN PORTAL</span>
+        </div>
+        <h3 style="margin-top:16px;">دخول الأدمن وتوزيع الأجهزة</h3>
+        <p>دخول مخصص للأدمن (المهندس عبدالله، دكتور محمود، دكتور محمد) لمتابعة وتوزيع الأجهزة والبحث والتصدير.</p>
+      </div>
+      <div>
+        <div class="portal-meta">اختيار حساب الأدمن + رقم سري (PIN)</div>
+        <a href="admin.html" class="portal-link" style="margin-top:12px;">دخول الأدمن</a>
+      </div>
+    </article>
 
-  <div class="devices" id="devices"></div>
+    <!-- لوحة الإدارة / المديرين -->
+    <article class="portal-card">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon">👔</div>
+          <span class="portal-tag">MANAGEMENT</span>
+        </div>
+        <h3 style="margin-top:16px;">لوحة المديرين</h3>
+        <p>متابعة شاملة لجميع الفروع والأجهزة، الإحصائيات العامة، والبحث والفلترة على مستوى المنظومة بالكامل.</p>
+      </div>
+      <div>
+        <div class="portal-meta">صلاحية كاملة على فرعه</div>
+        <a href="manager.html" class="portal-link" style="margin-top:12px;">دخول لوحة المديرين</a>
+      </div>
+    </article>
+
+    <!-- لوحة مشرفي الفروع -->
+    <article class="portal-card">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon">🏢</div>
+          <span class="portal-tag">BRANCH SUPERVISORS</span>
+        </div>
+        <h3 style="margin-top:16px;">لوحة مشرفي الفروع</h3>
+        <p>اختيار الفرع أو المشرف ثم إدخال الرقم السري لمتابعة أجهزة الفرع وتفاصيل التشغيل والصيانة.</p>
+      </div>
+      <div>
+        <div class="portal-meta">دخول بالفروع المسجله له / المشرف + رقم سري (PIN)</div>
+        <a href="supervisor.html" class="portal-link" style="margin-top:12px;">دخول لوحة مشرفي الفروع</a>
+      </div>
+    </article>
+
+    <!-- لوحة مشرفي التكنشن -->
+    <article class="portal-card">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon">🛠️</div>
+          <span class="portal-tag">TECH SUPERVISORS</span>
+        </div>
+        <h3 style="margin-top:16px;">لوحة مشرفي التكنشن</h3>
+        <p>متابعة توزيع الأجهزة على فنيي الورديات الصباحية والمسائية والبرتشنات داخل كل فرع.</p>
+      </div>
+      <div>
+        <div class="portal-meta">دخول بالفرع / المشرف + رقم سري (PIN)</div>
+        <a href="tech_supervisor.html" class="portal-link" style="margin-top:12px;">دخول لوحة مشرفي التكنشن</a>
+      </div>
+    </article>
+  </main>
 </div>
 
 <script src="data.js"></script>
 <script>
-const ADMIN_PIN = "1234";
-let quickTypeFilter = "";
-let currentFilteredList = [];
-
-function checkLogin() {
-  const enteredPin = document.getElementById('adminPin').value;
-  const errorText = document.getElementById('loginError');
-  if (enteredPin === ADMIN_PIN) {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('mainContent').style.display = 'block';
-    sessionStorage.setItem('isLoggedIn', 'true');
-    initPage();
-  } else {
-    errorText.style.display = 'block';
-    document.getElementById('adminPin').value = '';
-  }
-}
-
-function handleLoginEnter(event) {
-  if (event.key === 'Enter') checkLogin();
-}
-
-if (sessionStorage.getItem('isLoggedIn') === 'true') {
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('mainContent').style.display = 'block';
-  initPage();
-}
-
-function initPage() {
-  const options = { year: 'numeric', month: 'long', day: 'numeric' };
-  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ar-EG', options);
-  document.getElementById('totalCount').textContent = devices.length;
-  renderStats();
-  renderHealthStrip();
-  fillFilters();
-  applyFilter();
-}
-
-function renderStats() {
-  const branches = [...new Set(devices.map(d => d.branch || 'غير محدد'))];
-  const twoHeadCount = devices.filter(d => (d.type || '').includes('2')).length;
-  const fourHeadCount = devices.filter(d => (d.type || '').includes('4')).length;
-
-  document.getElementById('stats').innerHTML = `
-    <div class="stat ${!quickTypeFilter ? 'active-filter' : ''}" id="statAll" onclick="toggleSearchOrAll()">
-      <div class="stat-icon">🖥️</div>
-      <div class="stat-info"><span>${devices.length}</span><label>إجمالي الأجهزة (بحث / الكل)</label></div>
-    </div>
-    <div class="stat" onclick="window.location.href='branches.html'">
-      <div class="stat-icon">🏢</div>
-      <div class="stat-info"><span>${branches.length}</span><label>الفروع</label></div>
-    </div>
-    <div class="stat ${quickTypeFilter === '2' ? 'active-filter' : ''}" id="stat2" onclick="toggleQuickType('2')">
-      <div class="stat-icon">⚡</div>
-      <div class="stat-info"><span>${twoHeadCount}</span><label>أجهزة 2 هيد (فلترة سريعة)</label></div>
-    </div>
-    <div class="stat ${quickTypeFilter === '4' ? 'active-filter' : ''}" id="stat4" onclick="toggleQuickType('4')">
-      <div class="stat-icon">🔧</div>
-      <div class="stat-info"><span>${fourHeadCount}</span><label>أجهزة 4 هيد (فلترة سريعة)</label></div>
-    </div>
-  `;
-}
-
-function renderHealthStrip() {
-  const unassigned = devices.filter(d => !d.branch || d.branch === 'غير محدد').length;
-  const assigned = devices.length - unassigned;
-  const ratio = devices.length ? Math.round((assigned / devices.length) * 100) : 0;
-
-  document.getElementById('healthStrip').innerHTML = `
-    <div>📊 نسبة التسكين على الفروع: <strong style="color:#7cc4fa;">${ratio}%</strong> (${assigned} من ${devices.length})</div>
-    <div class="health-items">
-      <div class="health-chip ${unassigned > 0 ? 'warn' : ''}" onclick="filterUnassigned()">
-        ${unassigned > 0 ? `⚠️ غير محدد الفرع: ${unassigned} جهاز (عرض)` : '✅ كل الأجهزة مرتبطة بفروع'}
-      </div>
-    </div>
-  `;
-}
-
-function filterUnassigned() {
-  document.getElementById('searchToolbar').classList.add('active');
-  document.getElementById('filterBranch').value = 'غير محدد';
-  applyFilter();
-}
-
-function toggleQuickType(typeKey) {
-  quickTypeFilter = quickTypeFilter === typeKey ? '' : typeKey;
-  document.getElementById('searchToolbar').classList.add('active');
-  document.querySelectorAll('.stat').forEach(el => el.classList.remove('active-filter'));
-  if (quickTypeFilter === '2') document.getElementById('stat2').classList.add('active-filter');
-  else if (quickTypeFilter === '4') document.getElementById('stat4').classList.add('active-filter');
-  else document.getElementById('statAll').classList.add('active-filter');
-  applyFilter();
-}
-
-function fillFilters() {
-  const rawBranches = devices.map(d => d.branch || 'غير محدد');
-  const branches = [...new Set(rawBranches)].sort();
-  const models = [...new Set(devices.map(d => d.model).filter(Boolean))].sort();
-  const powers = [...new Set(devices.map(d => d.type).filter(Boolean))].sort();
-
-  document.getElementById('filterBranch').innerHTML = '<option value="">كل الفروع</option>' +
-    branches.map(b => `<option value="${b}">${b}</option>`).join('');
-  document.getElementById('filterModel').innerHTML = '<option value="">كل الموديلات</option>' +
-    models.map(m => `<option value="${m}">${m}</option>`).join('');
-  document.getElementById('filterPower').innerHTML = '<option value="">كل القوى</option>' +
-    powers.map(p => `<option value="${p}">${p}</option>`).join('');
-}
-
-function toggleSearchOrAll() {
-  const toolbar = document.getElementById('searchToolbar');
-  if (quickTypeFilter) {
-    quickTypeFilter = '';
-    document.querySelectorAll('.stat').forEach(el => el.classList.remove('active-filter'));
-    document.getElementById('statAll').classList.add('active-filter');
-    applyFilter();
-    return;
-  }
-  toolbar.classList.toggle('active');
-  if (toolbar.classList.contains('active')) {
-    document.getElementById('search').focus();
-  }
-}
-
-function resetFilters() {
-  quickTypeFilter = '';
-  document.getElementById('search').value = '';
-  document.getElementById('filterBranch').value = '';
-  document.getElementById('filterModel').value = '';
-  document.getElementById('filterPower').value = '';
-  document.querySelectorAll('.stat').forEach(el => el.classList.remove('active-filter'));
-  document.getElementById('statAll').classList.add('active-filter');
-  applyFilter();
-}
-
-function applyFilter() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const branch = document.getElementById('filterBranch').value;
-  const model = document.getElementById('filterModel').value;
-  const power = document.getElementById('filterPower').value;
-
-  const filtered = devices.filter(d => {
-    const devBranch = d.branch || 'غير محدد';
-    if (branch && devBranch !== branch) return false;
-    if (model && d.model !== model) return false;
-    if (power && d.type !== power) return false;
-    if (quickTypeFilter && !(d.type || '').includes(quickTypeFilter)) return false;
-    if (q) {
-      const hay = `${d.id} ${d.name} ${d.type || ''} ${d.model || ''} ${devBranch} ${d.partition || ''}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  currentFilteredList = filtered;
-  renderActiveTags({ q, branch, model, power });
-  renderDevices(filtered);
-}
-
-function renderActiveTags({ q, branch, model, power }) {
-  const tags = [];
-  if (quickTypeFilter) tags.push(`نوع: ${quickTypeFilter} هيد`);
-  if (branch) tags.push(`الفرع: ${branch}`);
-  if (model) tags.push(`الموديل: ${model}`);
-  if (power) tags.push(`القوة: ${power}`);
-  if (q) tags.push(`بحث: "${q}"`);
-
-  document.getElementById('activeTags').innerHTML = tags.length
-    ? tags.map(t => `<span class="filter-pill">${t}</span>`).join('')
-    : '<span style="font-size:12px;">عرض كل الأجهزة</span>';
-}
-
-function renderDevices(list) {
-  const container = document.getElementById('devices');
-  document.getElementById('visibleCount').textContent = list.length;
-  container.innerHTML = '';
-
-  if (list.length === 0) {
-    container.innerHTML = '<div class="empty">لا توجد أجهزة مطابقة للبحث أو الفلترة الحالية 🔍</div>';
-    return;
-  }
-
-  list.forEach((dev, index) => {
-    const devBranch = dev.branch || 'غير محدد';
-    const isUnassigned = !dev.branch || dev.branch === 'غير محدد';
-    const card = document.createElement('a');
-    card.className = 'card';
-    card.style.animationDelay = `${Math.min(index * 0.025, 0.35)}s`;
-    card.href = `device.html?id=${dev.id}`;
-    card.innerHTML = `
-      <div class="card-head">
-        <span class="badge">#${dev.id}</span>
-        <span class="branch-tag ${isUnassigned ? 'unassigned' : ''}">${devBranch}</span>
-      </div>
-      <h3>${dev.name}</h3>
-      <div class="info-grid">
-        <div class="info-pill">⚡ القوة: <span>${dev.type || '-'}</span></div>
-        <div class="info-pill">⚙️ الموديل: <span>${dev.model || '-'}</span></div>
-        <div class="info-pill full-width">🧩 البرتشن: <span>${dev.partition || '-'}</span></div>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-}
-
-function exportCSV() {
-  const rows = currentFilteredList.length ? currentFilteredList : devices;
-  const headers = ['ID', 'Name', 'Type', 'Model', 'Branch', 'Partition'];
-  const csvLines = [
-    headers.join(','),
-    ...rows.map(d => [
-      d.id ?? '',
-      `"${String(d.name ?? '').replace(/"/g, '""')}"`,
-      `"${String(d.type ?? '').replace(/"/g, '""')}"`,
-      `"${String(d.model ?? '').replace(/"/g, '""')}"`,
-      `"${String(d.branch ?? 'غير محدد').replace(/"/g, '""')}"`,
-      `"${String(d.partition ?? '').replace(/"/g, '""')}"`
-    ].join(','))
-  ];
-  const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `etqan-rosa-devices-${new Date().toISOString().slice(0, 10)}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+(function initHub() {
+  const list = (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
+  const branches = new Set(list.map(d => d.branch).filter(Boolean));
+  document.getElementById('totalDevicesCount').textContent = list.length;
+  document.getElementById('totalBranchesCount').textContent = branches.size || 9;
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البوابة الرئيسية | ETQAN + ROSA</title>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0b3d91;
+  --primary-light: #1e56b8;
+  --secondary: #c2185b;
+  --bg-dark: #090d16;
+  --bg-card: rgba(21, 30, 49, 0.85);
+  --bg-surface: rgba(15, 23, 42, 0.72);
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-glow: rgba(148, 163, 184, 0.18);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(11, 61, 145, 0.25), transparent 36%),
+    radial-gradient(circle at 88% 80%, rgba(194, 24, 91, 0.22), transparent 36%),
+    linear-gradient(180deg, #090d16 0%, #0f172a 100%);
+  color: var(--text-light);
+  padding: 24px 20px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  padding: 18px 26px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  border: 1px solid var(--border-glow);
+  border-top: 4px solid var(--secondary);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo-img {
+  height: 62px;
+  object-fit: contain;
+}
+
+.header-text h1 {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 900;
+}
+
+.header-text h2 {
+  font-size: 14px;
+  color: #ff6b9d;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.header-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-right: 4px solid var(--primary-light);
+  border-radius: 20px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-card h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.hero-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.overview-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mini-stat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glow);
+  border-radius: 14px;
+  padding: 10px 16px;
+  text-align: center;
+  min-width: 110px;
+}
+
+.mini-stat strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  color: #7cc4fa;
+  line-height: 1.2;
+}
+
+.mini-stat span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.portal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: all 0.25s ease;
+}
+
+.portal-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 157, 0.45);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.portal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: rgba(11, 61, 145, 0.32);
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.portal-tag {
+  background: rgba(194, 24, 91, 0.16);
+  color: #ff6b9d;
+  border: 1px solid rgba(194, 24, 91, 0.35);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.portal-card h3 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.portal-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.portal-meta {
+  font-size: 12px;
+  color: #7cc4fa;
+  font-weight: 800;
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.portal-link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  transition: 0.22s;
+}
+
+.portal-link:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .portals-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .hub-header { flex-direction: column; text-align: center; }
+  .logo-area { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hub-header">
+    <div class="logo-area">
+      <img src="logo.png" alt="ETQAN + ROSA" class="logo-img" onerror="this.style.display='none';">
+      <div class="header-text">
+        <h1>ETQAN + ROSA</h1>
+        <h2>البوابة الرئيسية لمتابعة الأجهزة والصيانة</h2>
+        <p>PRECISE MAINTENANCE, SUPERIOR CARE</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-card">
+    <div>
+      <h2>👋 أهلاً بك في منظومة المتابعة</h2>
+      <p>اختر لوحة الدخول المناسبة لدورك للانتقال إلى شاشة الاختيار والرقم السري</p>
+    </div>
+    <div class="overview-stats">
+      <div class="mini-stat">
+        <strong id="totalDevicesCount">-</strong>
+        <span>إجمالي الأجهزة</span>
+      </div>
+      <div class="mini-stat">
+        <strong id="totalBranchesCount">-</strong>
+        <span>عدد الفروع</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="portals-grid">
+    <!-- لوحة الإدارة / المديرين -->
+    <article class="portal-card">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon">👔</div>
+          <span class="portal-tag">MANAGEMENT</span>
+        </div>
+        <h3 style="margin-top:16px;">لوحة المديرين</h3>
+        <p>متابعة شاملة لجميع الفروع والأجهزة، الإحصائيات العامة، والبحث والفلترة على مستوى المنظومة بالكامل.</p>
+      </div>
+      <div>
+        <div class="portal-meta">صلاحية كاملة على جميع الفروع</div>
+        <a href="manager.html" class="portal-link" style="margin-top:12px;">دخول لوحة المديرين</a>
+      </div>
+    </article>
+
+    <!-- لوحة مشرفي الفروع -->
+    <article class="portal-card">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon">🏢</div>
+          <span class="portal-tag">BRANCH SUPERVISORS</span>
+        </div>
+        <h3 style="margin-top:16px;">لوحة مشرفي الفروع</h3>
+        <p>اختيار الفرع أو المشرف ثم إدخال الرقم السري لمتابعة أجهزة الفرع وتفاصيل التشغيل والصيانة.</p>
+      </div>
+      <div>
+        <div class="portal-meta">دخول بالفرع / المشرف + رقم سري (PIN)</div>
+        <a href="branch_supervisor.html" class="portal-link" style="margin-top:12px;">دخول لوحة مشرفي الفروع</a>
+      </div>
+    </article>
+
+    <!-- لوحة مشرفي التكنشن -->
+    <article class="portal-card">
+      <div>
+        <div class="portal-top">
+          <div class="portal-icon">🛠️</div>
+          <span class="portal-tag">TECH SUPERVISORS</span>
+        </div>
+        <h3 style="margin-top:16px;">لوحة مشرفي التكنشن</h3>
+        <p>متابعة توزيع الأجهزة على فنيي الورديات الصباحية والمسائية والبرتشنات داخل كل فرع.</p>
+      </div>
+      <div>
+        <div class="portal-meta">دخول بالفرع / المشرف + رقم سري (PIN)</div>
+        <a href="tech_supervisor_selector_pro-v2.html" class="portal-link" style="margin-top:12px;">دخول لوحة مشرفي التكنشن</a>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function initHub() {
+  const list = (typeof devices !== 'undefined' && Array.isArray(devices)) ? devices : [];
+  const branches = new Set(list.map(d => d.branch).filter(Boolean));
+  document.getElementById('totalDevicesCount').textContent = list.length;
+  document.getElementById('totalBranchesCount').textContent = branches.size || 9;
+})();
+</script>
+</body>
+</html>
